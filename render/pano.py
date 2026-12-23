@@ -18,6 +18,6 @@ r=S.render; r.resolution_x,r.resolution_y=W,W//2; r.image_settings.file_format='
 for n in sys.argv[4:] or d:
     q=d[n]; f=f'{OUT}/{n}_{md}.'+('png' if os.environ.get('PNG') else 'jpg')
     if os.path.exists(f): continue
-    if int(os.environ.get('TIER2W','0')) and q['t']==2: r.resolution_x=int(os.environ['TIER2W']); r.resolution_y=r.resolution_x//2
+    if int(os.environ.get('TIER2W','0') or 0) and q['t']==2: r.resolution_x=int(os.environ['TIER2W']); r.resolution_y=r.resolution_x//2
     else: r.resolution_x,r.resolution_y=W,W//2
     o.location=q['p']; S.view_settings.exposure=EV[md][cls(n,q)]; r.filepath=f; t=time.time(); bpy.ops.render.render(write_still=True); print('RT',n,md,round(time.time()-t),flush=True)
