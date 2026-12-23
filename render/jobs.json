@@ -1,0 +1,1 @@
+[{"id": "t1", "cmd": "python3 pano.py 1024 8 day d1 u1"}, {"id": "t2", "cmd": "python3 view.py 750 500 8 night terrace"}]
