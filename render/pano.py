@@ -2,11 +2,12 @@
 import view,json,sys,os,time,bpy,math
 from mathutils import Vector
 W,spp,md=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; d=json.load(open('nodes.json'))['nodes']; OUT=os.environ.get('OUT','pano'); os.makedirs(OUT,exist_ok=True)
-EV={'day':dict(out=.0,cov=.25,dbl=.35,room=.7,bath=.85,clo=1.25),'night':dict(out=1.0,cov=.8,dbl=.1,room=.45,bath=.6,clo=.95)}
+EV={'day':dict(out=.0,cov=.25,dbl=.35,room=.7,bath=.85,clo=1.25,bst=.85),'night':dict(out=1.0,cov=.8,dbl=.1,room=.45,bath=.6,clo=.95,bst=.8)}
 def cls(k,q):
     x,y,z=q['p']; L=q['label'].lower()
     if 'lift' in L and x<1.7: return 'cov'
     if 'closet' in L: return 'clo'
+    if 'back stairs' in L: return 'bst'
     if 'washroom' in L or 'bathroom' in L or 'closet' in L or 'store' in L or 'utility' in L: return 'bath'
     if x>8.7 and y>-8.2: return 'cov' if z<3 else 'out'
     if x>10.56 or y>-1.5 or y<-28.4: return 'out'

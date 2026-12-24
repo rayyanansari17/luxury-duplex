@@ -282,6 +282,19 @@ sconce('y',8.768,1,-2.35,2.15,day=.3); sconce('y',8.768,1,-7.75,2.15,day=.3); fr
 for z in(0,F4):
     GRP[0]='rail'
     a_,b_,c_=XE-.03,YF-.03,YB+.03; rail((1.76,b_),(a_,b_),z,1.10,shoe='steel',top='steel',pan=1.4); rail((1.76,.0),(1.76,b_),z,1.10,shoe='steel',top='steel'); rail((a_,b_),(a_,c_),z,1.10,shoe='steel',top='steel',pan=1.5); rail((.0,c_),(a_,c_),z,1.10,shoe='steel',top='steel',pan=1.5); rail((.02,-28.4),(.02,c_),z,1.10,shoe='steel',top='steel')
+# back staircase: lights, art and greenery (placed last so nothing else moves)
+GRP[0]='bs'
+def backstair_dress():
+    st=random.getstate()
+    for z in(-F4,0,F4):
+        a=z+13*R
+        for y in(-27.2,-25.9): sconce('y',.125,1,y,z+(y+27.9)/.27*R+R+1.95,7,day=.45); sconce('y',2.395,-1,y,a+(-24.66-y)/.27*R+R+1.95,7,day=.45)
+        if z>=0: frameart('x',BB-.03,-1,1.26,a+1.0,1.0,1.35,'moon' if z==0 else 'tide'); light('POINT',(1.26,-24.45,a+2.75),16.,.12,day=.6)
+    for z in(0,F4):
+        for x in(.75,1.77): downlight(x,-28.12,z+(H if z==0 else TOP-F4)-.02,14,day=.5) if 0 else None
+        bigpot(.42,-29.0,z,'bush1',.62,.20,.48,'goldp')
+    random.setstate(st)
+backstair_dress()
 for q in ('Cube','Light','Camera'):
     if q in D.objects: D.objects.remove(D.objects[q])
 exec(open('house4.py').read())

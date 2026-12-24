@@ -3,7 +3,7 @@ emit('nearwin',(1.,.72,.42),.16)
 GRP[0]='out'; GZ=-10.6
 box(-160,-190,GZ-.2,170,170,GZ,'lawn'); box(-160,8,GZ,170,20.2,GZ+.02,'asph'); box(-160,6.5,GZ,170,8,GZ+.12,'conc'); box(-160,20.2,GZ,170,21.8,GZ+.12,'conc')
 for i in range(-26,28): box(i*6,13.95,GZ+.02,i*6+3,14.1,GZ+.026,'white')
-box(1.72,-30.1,GZ,11.7,0,-.35,'stonew'); box(0,-30.1,GZ,1.72,-1.6,-.35,'stonew')
+box(2.42,-30.1,GZ,11.7,-1.6,-.35,'stonew'); box(1.72,-1.6,GZ,11.7,0,-.35,'stonew'); box(0,-24.03,GZ,2.42,-1.6,-.35,'stonew'); box(0,-30.1,GZ,2.42,-28.33,-.35,'stonew'); box(0,-28.33,GZ,.10,-24.03,-.35,'stonew'); box(.10,-28.33,GZ,2.42,-24.03,-5.2,'stonew')
 for z in(-3.85,-7.35):   # lower floors: tall windows, bronze frames and slim ledges
     for i in range(5):
         x=2.35+1.86*i; box(x,.0,z,x+1.5,.03,z+2.9,'glassw'); box(x+.02,-.4,z+.02,x+1.48,.004,z+2.88,'black' if i%2 else 'nearwin')

@@ -180,9 +180,9 @@ wall('x',-17.43,8.05,10.46,F4,TOP); wall('x',-20.44,4.63,10.46,F4,TOP); door('x'
 wall('x',-25.15,4.63,10.46,F4,TOP); door('x',-25.15,8.45,9.4,F4,hinge=1,sw=1,opened=88); wall('y',6.62,-28.33,-25.15,F4,TOP); door('y',6.62,-27.1,-26.25,F4,hinge=0,sw=1,opened=80)
 glazing('y',10.46,-12.6,-8.75,F4+.05,F4+DH,1.3); glazing('y',10.46,-17.0,-13.1,F4+.05,F4+DH,1.3); glazing('y',10.46,-19.9,-18.1,F4+1.1,F4+2.7,1.); glazing('y',10.46,-24.5,-21.1,F4+.05,F4+2.9,1.15); glazing('y',0,-13.3,-10.9,F4+.25,F4+2.9,1.2); glazing('y',0,-16.7,-15.9,F4+1.9,F4+2.6,2.)
 # slabs
-box(0,YB,-.35,XE,-1.585,-.021,'conc'); box(1.72,-1.585,-.35,XE,YF,-.021,'conc')
+[box(*q[:2],-.35,*q[2:],-.021,'conc') for q in((2.42,YB,XE,-1.585),(0,-24.03,2.42,-1.585),(0,YB,2.42,-28.33),(0,-28.33,.10,-24.03))]; box(1.72,-1.585,-.35,XE,YF,-.021,'conc')
 for r in((1.72,-1.585,XE,YF),(8.57,-8.01,XE,-1.585),(3.7,-9.39,XE,-8.01),(2.5,YB,XE,-9.39),(0,-23.95,2.5,-9.39),(0,YB,2.5,-28.4)): box(r[0],r[1],H+.05,r[2],r[3],F4-.021,'extw')
-box(-.35,-29.6,TOP+.05,12.35,-1.62,TOP+.32,'extw'); box(-.36,-29.61,TOP+.08,12.36,-1.61,TOP+.14,'bronze')
+[box(*q[:2],TOP+.05,*q[2:],TOP+.32,'extw') for q in((2.5,-29.6,12.35,-1.62),(-.35,-23.95,2.5,-1.62),(-.35,-29.6,2.5,-28.33),(-.35,-28.33,0,-23.95))]; [box(*q[:2],TOP+.08,*q[2:],TOP+.14,'bronze') for q in((2.52,-29.61,12.36,-1.61),(-.36,-23.93,2.5,-1.61),(-.36,-29.61,2.5,-28.35),(-.36,-28.33,-.01,-23.95))]
 for z in(0,F4):   # clean slab edges with a slim gold line
     box(1.70,YF,z-.33,XE+.04,YF+.04,z+.0,'extw'); box(XE,YB,z-.33,XE+.04,YF,z+.0,'extw'); box(-.03,YB-.04,z-.33,XE+.04,YB,z,'extw'); box(1.68,0,z-.33,1.72,YF+.04,z,'extw'); box(XE+.035,YB,z-.06,XE+.045,YF+.045,z-.045,'goldp'); box(1.7,YF+.035,z-.06,XE+.045,YF+.045,z-.045,'goldp')
 # void edges on the fourth floor
@@ -238,9 +238,39 @@ for i in range(7):
     x=1.50+TX*i; zt=zl+R*(i+1); tread(x,-9.30,x+TX+.025,-8.06,zt,'y'); box(x+TX*.5-.012,-9.2,zt-.071,x+TX*.5+.012,-8.16,zt-.066,'led')
 sx=SX1+.012
 rail((sx,GO+.02),(sx,LY),R*.3,1.05,skew=R*17,shoe='goldp',shoeh=.05,pan=1.2); rail((sx,LY),(sx,-8.04),zl,1.05,pan=2,shoe='goldp',shoeh=.05); rail((sx,-8.045),(1.5,-8.045),zl,1.05,pan=2,shoe='goldp',shoeh=.05); rail((1.5,-8.045),(1.5+TX*7+.02,-8.045),zl+R*.3,1.05,skew=R*7.4,shoe='goldp',shoeh=.05,pan=1.0); rail((3.44,-8.045),(3.74,-8.0),F4,1.07,pan=2)
-# back staircase
+# --- back staircase: from below, 3rd to 4th floor and on to the roof
+BX0,BX1,BM,BF,BB=.10,2.42,1.26,-27.90,-24.03   # sides, middle, front edge, back wall
+def prismx(x0,x1,P,m,uvs=None):
+    """solid across the stair width from a side outline of (y,z) points"""
+    n=len(P); v=[(x0,y,z) for y,z in P]+[(x1,y,z) for y,z in P]; add(m,v,[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,i+n,(i+1)%n+n,(i+1)%n) for i in range(n)],None)
+def flight(x0,x1,ya,d,z0,n,wall_side):
+    """n steps from ya in direction d, first tread one riser above z0"""
+    t=.27
+    for i in range(n):
+        y0,y1=ya+d*t*i,ya+d*t*(i+1); zt=z0+R*(i+1); lo,hi=min(y0-d*.022,y1),max(y0-d*.022,y1)
+        box(x0,lo,zt-.034,x1,hi,zt,'calacatta','x'); a_,b_=sorted((y0,y0+d*.02)); box(x0,a_,zt-R,x1,b_,zt-.034,'calawall')
+        a_,b_=sorted((y0-d*.012,y0-d*.003)); box(x0+.06,a_,zt-.046,x1-.06,b_,zt-.036,'led'); a_,b_=sorted((y0+d*.028,y0+d*.040)); box(x0+.04,a_,zt-.002,x1-.04,b_,zt+.0012,'goldp')
+    ye=ya+d*t*n; prismx(x0,x1,[(ya,z0),(ye,z0+R*n),(ye,z0+R*n-.20),(ya+d*.02,z0-.20)],'plaster')
+    x=x0+.07 if wall_side<0 else x1-.07; tube([(x,ya,z0+R+.90),(x,ye,z0+R*n+.90)],.021,'goldp',14)
+    for k in range(4): f=(k+.5)/4; y=ya+(ye-ya)*f; z=z0+R+(R*(n-1))*f+.90; tube([(x,y,z-.02),(x,y,z-.07),(x0 if wall_side<0 else x1,y,z-.07)],.009,'goldp',8)
+for z in(-F4,0,F4):
+    flight(BX0,BM-.05,BF,1,z,12,-1); flight(BM+.05,BX1,-24.66,-1,z+13*R,12,1)
+    box(BX0,-24.66,z+13*R-.18,BX1,BB,z+13*R,'calacatta','x'); box(BX0,-24.672,z+13*R-.05,BX1,-24.66,z+13*R-.036,'goldp'); a=z+13*R
+    rail((BM-.022,BF+.05),(BM-.022,-24.68),z+R*.45,1.0,skew=R*12,shoe='goldp',shoeh=.05,pan=1.1); rail((BM+.022,-24.68),(BM+.022,BF+.05),a+R*.45,1.0,skew=R*12,shoe='goldp',shoeh=.05,pan=1.1); tube([(BM-.03,-24.64,a+.98),(BM+.03,-24.64,a+.98)],.02,'goldp',10)
 for z in(0,F4):
-    for i in range(12): zt=z+R*(i+1); box(.12,-27.9+.27*i,zt-.15,1.2,-27.9+.27*(i+1),zt,'stone'); box(1.3,-24.66-.27*(i+1),z+F4/2+R*i,2.4,-24.66-.27*i,z+F4/2+R*(i+1),'stone')
-    box(.1,-24.66,z+F4/2-.15,2.42,-23.95,z+F4/2,'stone'); tube([(1.2,-27.9,z+.95),(1.2,-24.66,z+.95+F4/2)],.02,'steel'); 
-    liftface('x',-28.44,-1,2.9,4.2,z)
-line('y',.10,1,-28.3,-24.0,0,TOP,'paint',None); line('y',2.42,-1,-28.3,-24.0,0,TOP,'paint',None); 
+    box(BX0,-28.33,z-.20,BX1,BF+.002,z+.001,'calacatta','x'); box(.24,-28.47,z-.20,2.28,-28.33,z+.0012,'nero'); box(BX0,BF-.012,z-.2,BX1,BF+.004,z-.012,'calawall')
+    wall('x',-28.33,0,2.5,z,H if z==0 else TOP,.1); op('x',-28.33,.24,2.28,z,z+2.95); a_,b_=.24,2.28
+    for d in(-1,1):   # black marble portal with a gold edge
+        f0,f1=-28.33+d*.06,-28.33+d*(.135 if d<0 else .13)
+        for q in((a_-.16,a_,z,z+3.11),(b_,b_+.16,z,z+3.11),(a_,b_,z+2.95,z+3.11)): wb('x',f0,f1,*q,'nero')
+        for q in((a_-.012,a_+.0,z,z+2.95),(b_,b_+.012,z,z+2.95),(a_,b_,z+2.95,z+2.962)): wb('x',f0,f1+d*.004,*q,'goldp')
+    for q in((a_,a_+.02,z,z+2.95),(b_-.02,b_,z,z+2.95),(a_+.02,b_-.02,z+2.93,z+2.95)): wb('x',-28.43,-28.23,*q,'nero')
+    glazing('y',0,-25.05,-24.15,z+13*R+.35,z+13*R+(2.95 if z==0 else 3.6),1.,None,w=.045)
+for z in(0,F4): liftface('x',-28.44,-1,2.9,4.2,z)
+WT=TOP+3.0   # stair head on the roof, closed with a skylight
+wall('y',0,-28.33,-23.95,TOP,WT,.1); wall('y',2.5,-28.33,-23.95,TOP,WT,.08); wall('x',-23.95,0,2.5,TOP,WT); wall('x',-28.33,0,2.5,TOP,WT,.1); op('x',-28.33,1.36,2.26,TOP+.30,TOP+2.5); box(1.36,-28.36,TOP+.3,2.26,-28.31,TOP+2.5,'walnut','z')
+for q in((-.1,-28.43,2.6,-28.23),(-.1,-24.05,2.6,-23.87),(-.1,-28.43,.1,-23.87),(2.42,-28.43,2.6,-23.87)): box(q[0],q[1],WT,q[2],q[3],WT+.1,'bronze')
+for i in range(1,4): y=-28.23+4.18*i/4; box(0,y-.03,WT+.02,2.5,y+.03,WT+.1,'bronze')
+quad([(.1,-28.23,WT+.09),(2.42,-28.23,WT+.09),(2.42,-24.05,WT+.09),(.1,-24.05,WT+.09)],'glassw')
+line('y',BX0,1,-28.23,-24.03,-4.2,WT,'marble:calawall',None); line('y',BX1,-1,-28.23,-24.03,-4.2,WT,'marble:calawall',None)
+line('x',BB+.0,-1,.10,2.42,-4.2,WT,'flute:walnut',None)
