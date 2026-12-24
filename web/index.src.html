@@ -63,6 +63,8 @@ const DATA=/*DATA*/null;
 const $=s=>document.querySelector(s),N=DATA.nodes,K=Object.keys(N),low=matchMedia('(pointer:coarse)').matches;
 for(const k of K){const n=N[k],p=n.p;n.k=k;n.v=new T.Vector3(p[0],p[2],-p[1]);n.nb=[]}
 for(const [a,b] of DATA.edges){N[a].nb.push(b);N[b].nb.push(a)}
+function stop(m){$('#go').hidden=true;$('#go2').hidden=true;$('#intro p').textContent=m}
+if(!document.createElement('canvas').getContext('webgl2')){stop('This browser cannot show 3D views. Please open this link in Chrome or Safari.');throw Error('no webgl2')}
 const cv=$('#c'),R=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio||1,low?1.75:2));R.outputColorSpace=T.LinearSRGBColorSpace;R.autoClear=false;
 const cam=new T.PerspectiveCamera(75,1,.03,400),ocam=new T.OrthographicCamera(-1,1,1,-1,0,1);
 const NX=low?384:512,NY=NX/2;
@@ -71,7 +73,8 @@ const VS=`attribute float e;varying vec3 vP;varying float vE;void main(){vP=posi
 const FS=`precision highp float;uniform sampler2D m;varying vec3 vP;varying float vE;void main(){vec3 d=normalize(vP);vec2 u=vec2(atan(d.x,-d.z)*.15915494+.5,acos(clamp(d.y,-1.,1.))*.31830989);gl_FragColor=vec4(texture2D(m,u).rgb,max(.012,vE*vE));}`;
 const blank=new T.DataTexture(new Uint8Array([16,23,22,255]),1,1);blank.needsUpdate=true;
 const G={},TX={},order=[];let night=false;
-async function bmp(u){const r=await fetch(u);if(!r.ok)throw Error(u);return createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})}
+async function bmp(u,n=3){try{const r=await fetch(u);if(!r.ok)throw Error(u);return await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})}catch(e){if(n<=0)throw e;await new Promise(r=>setTimeout(r,900*(4-n)));return bmp(u,n-1)}}
+cv.addEventListener('webglcontextrestored',()=>location.reload());
 function geo(k){return G[k]||(G[k]=(async()=>{const b=await bmp(`z/${k}.png`),w=b.width,h=b.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const d=x.getImageData(0,0,w,h).data;
   const at=(i,j)=>{i=((i%w)+w)%w;j=Math.max(0,Math.min(h-1,j));const o=(j*w+i)*4;return 9830.25/Math.max(1,d[o+1]*256+d[o+2])};
   const P=new Float32Array((NX+1)*(NY+1)*3),E=new Float32Array((NX+1)*(NY+1)),D=new Float32Array((NX+1)*(NY+1));
@@ -81,7 +84,7 @@ function geo(k){return G[k]||(G[k]=(async()=>{const b=await bmp(`z/${k}.png`),w=
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('e',new T.BufferAttribute(E,1));g.setIndex(new T.BufferAttribute(I,1));g.boundingSphere=new T.Sphere(new T.Vector3(),1e4);N[k].D=(yaw)=>1;return g})())}
 function mk(b){const t=new T.Texture(b);t.flipY=false;t.colorSpace=T.NoColorSpace;t.wrapS=T.RepeatWrapping;t.minFilter=T.LinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.repeat.set(1,-1);t.offset.set(0,1);t.needsUpdate=true;return t}
 const key=(k,n=night)=>k+(n?'_n':'_d');
-function tex(k,hi){const q=(hi?'p/':'l/')+key(k);let e=TX[q];if(!e){e=TX[q]={t:null};e.w=bmp(q+'.jpg').then(b=>{e.t=mk(b);R.initTexture(e.t);if(hi){order.push(q);while(order.length>(low?7:14)){const o=order.shift();const kk=o.slice(2,-2);if(kk===S.a||kk===S.b){order.push(o);continue}TX[o]?.t?.dispose();delete TX[o]}}dirty=9}).catch(()=>{delete TX[q]})}return e}
+function tex(k,hi){const q=(hi?'p/':'l/')+key(k);let e=TX[q];if(!e){e=TX[q]={t:null};e.w=bmp(q+'.jpg').then(b=>{e.t=mk(b);R.initTexture(e.t);if(b.close)b.close();if(hi){order.push(q);while(order.length>(low?6:14)){const o=order.shift();const kk=o.slice(2,-2);if(kk===S.a||kk===S.b){order.push(o);continue}TX[o]?.t?.dispose();delete TX[o]}}dirty=9}).catch(()=>{delete TX[q]})}return e}
 class Layer{constructor(){this.mat=new T.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{m:{value:blank}},side:T.DoubleSide});this.mesh=new T.Mesh(new T.BufferGeometry(),this.mat);this.mesh.frustumCulled=false;this.sc=new T.Scene();this.sc.add(this.mesh);this.rt=new T.WebGLRenderTarget(4,4,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:true});this.k=null}
   set(k){if(this.k===k)return;this.k=k;this.ok=false;this.mesh.position.copy(N[k].v);geo(k).then(g=>{if(this.k===k){this.mesh.geometry=g;this.ok=true;dirty=9}})}
   upd(){const h=TX['p/'+key(this.k)]?.t,l=TX['l/'+key(this.k)]?.t;this.mat.uniforms.m.value=h||l||blank;return !!h}}
