@@ -215,7 +215,8 @@ for r in((1.72,-1.585,XE,YF),(8.75,-8.01,XE,-1.585),(10.56,YB,XE,-8.01),(0,YB,10
 HX0,HX1=XE-.50,XE-.09   # planter line along the outer edge
 def frontwalk(z,x1,fl):
     """wide green walkway from the lift: broad stone slabs in grass, flowers along the glass"""
-    grass(1.80,x1,-1.55,YF-.44,z); hedge(1.80,XE-.10,YF-.09,YF-.44,z,.52,.40,fl,fl=9)
+    st=random.getstate(); grass(1.80,x1,YF-.44,-1.55,z); random.setstate(st); [random.randint(0,3) for _ in range(42)]   # keeps every flower where it was
+    hedge(1.80,XE-.10,YF-.09,YF-.44,z,.52,.40,fl,fl=9)
     n=int((x1-1.95)/1.16)
     for i in range(n): box(1.92+1.16*i,-1.14,z-.001,1.92+1.16*i+1.06,.42,z+.046,'stone','x')
 def sidewalk(z,ys=-8.10):
