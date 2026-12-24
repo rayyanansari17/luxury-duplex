@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101716">
 <title>The Duplex Walkthrough</title>
 <meta name="description" content="Walk through both floors of a luxury duplex home, by day or by night.">
-<meta property="og:title" content="The Duplex Walkthrough"><meta property="og:description" content="Walk through both floors of a luxury duplex home, by day or by night."><meta property="og:image" content="https://landmark-duplex.vercel.app/share.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="The Duplex Walkthrough"><meta property="og:description" content="Walk through both floors of a luxury duplex home, by day or by night."><meta property="og:image" content="https://landmark-duplex.vercel.app/share2.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101716'/%3E%3Cpath d='M7 25V11h9v14M16 25V6h9v19' fill='none' stroke='%23d9b06a' stroke-width='2.2'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Marcellus;src:url(a/marcellus.woff2) format("woff2");font-display:swap}
@@ -73,7 +73,7 @@ const VS=`attribute float e;varying vec3 vP;varying float vE;void main(){vP=posi
 const FS=`precision highp float;uniform sampler2D m;varying vec3 vP;varying float vE;void main(){vec3 d=normalize(vP);vec2 u=vec2(atan(d.x,-d.z)*.15915494+.5,acos(clamp(d.y,-1.,1.))*.31830989);gl_FragColor=vec4(texture2D(m,u).rgb,max(.012,vE*vE));}`;
 const blank=new T.DataTexture(new Uint8Array([16,23,22,255]),1,1);blank.needsUpdate=true;
 const G={},TX={},order=[];let night=false;
-async function bmp(u,n=3){try{const r=await fetch(u);if(!r.ok)throw Error(u);return await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})}catch(e){if(n<=0)throw e;await new Promise(r=>setTimeout(r,900*(4-n)));return bmp(u,n-1)}}
+async function bmp(u,n=3){try{const r=await fetch(u+'?v=2');if(!r.ok)throw Error(u);return await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})}catch(e){if(n<=0)throw e;await new Promise(r=>setTimeout(r,900*(4-n)));return bmp(u,n-1)}}
 cv.addEventListener('webglcontextrestored',()=>location.reload());
 function geo(k){return G[k]||(G[k]=(async()=>{const b=await bmp(`z/${k}.png`),w=b.width,h=b.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const d=x.getImageData(0,0,w,h).data;
   const at=(i,j)=>{i=((i%w)+w)%w;j=Math.max(0,Math.min(h-1,j));const o=(j*w+i)*4;return 9830.25/Math.max(1,d[o+1]*256+d[o+2])};
@@ -101,7 +101,7 @@ function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);const p=R.
 function warm(){const n=N[S.a];tex(S.a,1);for(const b of n.nb){geo(b);tex(b,0);}clearTimeout(warm.t);warm.t=setTimeout(()=>{for(const b of n.nb)tex(b,1);for(const b of n.nb)for(const c of N[b].nb){tex(c,0);geo(c)}},350)}
 function label(){const n=N[S.b&&S.t>.5?S.b:S.a];if(label.k===n.k)return;label.k=n.k;$('#where b').textContent=n.label;$('#where span').textContent=n.f===3?'Third floor':'Fourth floor';setFloor(n.f);for(const b of $('#rooms').children){const on=b.dataset.l===n.label;b.setAttribute('aria-current',on);if(on&&b.offsetLeft)$('#rooms').scrollTo({left:b.offsetLeft-innerWidth/2+b.offsetWidth/2,behavior:'smooth'})}}
 function setFloor(f){$('#map img').src=`f${f}.svg`;setFloor.f=f;for(const b of $('#fl').children)b.setAttribute('aria-pressed',+b.dataset.f===f)}
-function arrive(k){S.a=k;S.b=null;S.t=0;warm();label()}
+function arrive(k){dirty=9;S.a=k;S.b=null;S.t=0;warm();label()}
 function enter(k){if(k===S.a)return;S.b=k;S.t=0;tex(k,0);tex(k,1);geo(k)}
 function bfs(a,b){const p={[a]:null},q=[a];while(q.length){const c=q.shift();if(c===b)break;for(const n of N[c].nb)if(!(n in p)){p[n]=c;q.push(n)}}if(!(b in p))return null;const r=[];for(let c=b;c;c=p[c])r.unshift(c);return r}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -135,7 +135,7 @@ let aim=null;
 // ---- interface
 const seen=new Set();for(const k of DATA.rooms){const n=N[k];if(!n)continue;const b=document.createElement('button');b.className='g';b.textContent=n.label;b.dataset.l=n.label;b.onclick=()=>{stopTour();hideTip();go(k,n.look)};$('#rooms').append(b)}
 for(const b of $('#fl').children)b.onclick=()=>{stopTour();const f=+b.dataset.f;if(f===N[S.a].f)return;const k=DATA.rooms.find(q=>N[q]&&N[q].f===f);if(k)jump(k)};
-$('#map .im').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*12.3-.3,y=-((e.clientY-r.top)/r.height*30.7-.3);let b=null,d=9e9;for(const k of K)if(N[k].f===setFloor.f){const q=Math.hypot(N[k].p[0]-x,N[k].p[1]-y);if(q<d){d=q;b=k}}if(b){stopTour();go(b,N[b].look)}};
+$('#map .im').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*13.7-.3,y=-((e.clientY-r.top)/r.height*32.6-1.55);let b=null,d=9e9;for(const k of K)if(N[k].f===setFloor.f){const q=Math.hypot(N[k].p[0]-x,N[k].p[1]-y);if(q<d){d=q;b=k}}if(b){stopTour();go(b,N[b].look)}};
 $('#night').onclick=async()=>{if(busy)return;busy=true;$('#fade').classList.add('on');await wait(230);night=!night;$('#night').setAttribute('aria-pressed',night);const k=S.a;tex(k,0);if(S.b)tex(S.b,0);await Promise.race([Promise.all([tex(k,1).w,S.b&&tex(S.b,1).w]),wait(6000)]);warm();dirty=9;await wait(60);$('#fade').classList.remove('on');busy=false};
 function hideTip(){if(hideTip.d)return;hideTip.d=1;setTimeout(()=>$('#tip').classList.add('off'),900)}
 function stopTour(){if(!tour)return;tour=null;route=null;aim=null;$('#tour').setAttribute('aria-pressed',false)}
@@ -158,7 +158,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
   $('#ld').classList.toggle('on',!(ha&&hb)&&!spin);
   R.setRenderTarget(null);R.clear();R.render(mixS,ocam);
   let i=0;if(!spin&&!S.b)for(const k of N[S.a].nb){const m=rings[i++];if(!m)break;m.position.copy(N[k].v);m.position.y-=1.56;const d=m.position.distanceTo(cam.position);const s=Math.min(1.9,Math.max(.8,d*.30));m.scale.set(s,s,1);m.material.opacity=Math.min(1,Math.max(.35,1.5-d*.09));m.visible=true}for(;i<rings.length;i++)rings[i].visible=false;if(!spin)R.render(rs,cam);
-  const n=N[S.a],px=pos.x,py=-pos.z,d=$('#map i');d.style.left=(px+.3)/12.3*100+'%';d.style.top=(-py+.3)/30.7*100+'%';d.style.setProperty('--a',S.yaw+'rad');label()}
+  const n=N[S.a],px=pos.x,py=-pos.z,d=$('#map i');d.style.left=(px+.3)/13.7*100+'%';d.style.top=(-py+1.55)/32.6*100+'%';d.style.setProperty('--a',S.yaw+'rad');label()}
 Promise.all([geo(S.a),tex(S.a,0).w]).then(()=>{dirty=9;return tex(S.a,1).w}).then(()=>{$('#go').disabled=false;$('#go').textContent='Enter the home';$('#go2').hidden=false;warm();label()});
 requestAnimationFrame(frame);window.__w={S,N,go,jump,cam,set:(o)=>{Object.assign(S,o);dirty=9},rd:()=>$('#ld').classList.contains('on')};
 </script>
