@@ -37,24 +37,22 @@ room(6.70,10.36,-25.23,-28.23,Z,H4,floor='oakfloor',ceil='tray',dl=18.); wardrob
 room(4.71,6.54,-25.23,-28.23,Z,H4,N='marble:calawall',S='marble:emperador',E='tex:calawall',W='marble:calawall',floor='calacatta',skirt=None,ceil='flat',down=1.,dl=16.); put('tub',5.62,-27.72,Z,0,1.02,{'Foam':'ceramic'}); vanity(4.72,-25.95 if 0 else -26.1,-90 if 0 else 90,Z,1.05); wc(6.0,-25.24,0,Z) ; tube([(6.42,-27.4,Z),(6.42,-27.4,Z+.92),(6.30,-27.45,Z+1.0),(6.22,-27.5,Z+.90)],.014,'goldp',12)
 # green entrance terrace
 GRP[0]='o4'
-for r in((1.72,-1.52,11.70,0.),(8.70,-8.01,11.70,-1.52),(10.56,-30.11,11.70,-8.01),(0,-30.11,10.56,-28.43)): box(r[0],r[1],Z-.021,r[2],r[3],Z-.001,'stone')
-grass(1.78,9.0,-1.50,-.40,Z); hedge(1.78,11.62,-.06,-.38,Z,.52,.40,('p_blush','p_white'),fl=9)
-for i in range(10): box(1.95+.74*i,-1.17,Z-.001,1.95+.74*i+.46,-.62,Z+.046,'stone','x')
-grass(8.74,9.55,-1.5,-7.98,Z); grass(10.60,11.20,-.45,-7.98,Z)
-for i in range(13): box(9.58,-.42-.585*i,Z-.001,10.57,-.42-.585*i-.545,Z+.016,'stone','x')
-hedge(11.22,11.62,-.40,-7.9,Z,.62,.42,('p_magenta','p_magenta','p_blush'),fl=14,trees=((11.50,-1.3,'oak_s',.62),(11.50,-3.9,'oak_s',.70),(11.50,-6.6,'oak_s',.62)))
+for r in((1.72,-1.585,XE,YF),(8.70,-8.01,XE,-1.585),(10.56,YB,XE,-8.01),(0,YB,10.56,-28.43)): box(r[0],r[1],Z-.021,r[2],r[3],Z-.001,'stone')
+frontwalk(Z,9.0,('p_blush','p_white')); sidewalk(Z); backwalk(Z)
+grass(8.74,9.42,-1.5,-7.98,Z); grass(11.72,HX0,YF-.46,-7.98,Z); grass(9.0,9.42,YF-.46,-1.5,Z)
+for i in range(9): 
+    for x0,x1 in((9.46,10.54),(10.60,11.68)): box(x0,YF-.52-.965*i-.91,Z-.001,x1,YF-.52-.965*i,Z+.016,'stone','x')
+hedge(HX0,HX1,YF-.46,-7.95,Z,.62,.42,('p_magenta','p_magenta','p_blush'),fl=14,trees=((12.98,.2,'oak_s',.62),(12.98,-2.4,'oak_s',.70),(12.98,-5.0,'oak_s',.62),(12.98,-7.4,'oak_s',.62)))
 hedge(8.78,9.10,-1.7,-7.7,Z,.42,.34,('p_white','p_blush'),fl=8)
-put('swing',10.15 if 0 else 10.9,-7.1,Z,-35,.0001)
-for y in(-2.1,-4.2,-6.3): 
-    for x in(9.32,10.86): cyl((x,y,Z),.035,.42,'nero',16); cyl((x,y,Z+.42),.05,.012,'goldp',20); cyl((x,y,Z+.36),.037,.05,'shade',16); light('POINT',(x,y,Z+.33),4.,.05,day=.15)
-grass(10.58,11.36,-8.02,-30.05,Z); hedge(11.38,11.62,-8.0,-28.3,Z,.46,.34,('p_white','p_blush'),fl=7,dens=.85); grass(2.55,10.58,-28.47,-29.70,Z); hedge(.3,11.35,-29.74,-30.04,Z,.46,.34,('p_white',),fl=6,dens=.8); box(.05,-29.7,Z,2.55,-28.45,Z+.004,'stone')
-for i in range(25): box(10.80,-8.45-.84*i,Z,11.22,-8.45-.84*i-.36,Z+.046,'stone')
+for y in(-.6,-2.6,-4.6,-6.6): 
+    for x in(9.28,11.90): cyl((x,y,Z),.035,.42,'nero',16); cyl((x,y,Z+.42),.05,.012,'goldp',20); cyl((x,y,Z+.36),.037,.05,'shade',16); light('POINT',(x,y,Z+.33),4.,.05,day=.15)
 for y in(-12.85,-17.5,-19.98,-24.85,-27.2): sconce('y',10.58,1,y,Z+2.05,day=.3)
 for s_ in(8.68,): pass
 sconce('x',-7.91,1,8.62+.0,Z+2.0,day=.3) if 0 else None
 # timber and glass canopy over the terrace
-box(8.62,-8.0,TOP-.22,8.78,-.05,TOP-.02,'bronze'); box(11.52,-8.0,TOP-.22,11.68,-.05,TOP-.02,'bronze'); 
-for x,y in((11.60,-.13),(11.60,-7.92)): box(x-.06,y-.06,Z,x+.06,y+.06,TOP-.2,'bronze')
-for i in range(44): box(8.7,-.15-.18*i,TOP-.16,11.6,-.15-.18*i-.05,TOP-.02,'walnut','x')
-for r in((1.6,-1.2,8.7,.0),): box(r[0],r[1],TOP+.04,r[2],r[3],TOP+.2,'extw')
+box(8.62,-8.0,TOP-.22,8.78,YF-.05,TOP-.02,'bronze'); box(XE-.22,-8.0,TOP-.22,XE-.06,YF-.05,TOP-.02,'bronze'); box(8.62,YF-.2,TOP-.22,XE-.06,YF-.05,TOP-.02,'bronze')
+for x,y in((XE-.14,YF-.13),(XE-.14,-7.92),(8.70,YF-.13)): box(x-.06,y-.06,Z,x+.06,y+.06,TOP-.2,'bronze')
+for i in range(50): box(8.7,YF-.24-.18*i,TOP-.16,XE-.1,YF-.24-.18*i-.05,TOP-.02,'walnut','x')
+box(1.80,-1.7,TOP+.05,8.7,YF-.35,TOP+.2,'extw')
+for i in range(5): downlight(2.8+1.3*i,-.3,TOP+.045,16,day=.2)
 for p in((5.8,-24.3,3.1),(6.4,-27.2,3.1),(9.0,-27.0,3.1)): light('POINT',p,70.,.18,day=1.)

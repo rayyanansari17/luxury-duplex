@@ -211,15 +211,22 @@ room(3.13,4.55,-15.89,-17.39,0,H,N='bois',S='bois',E='bois',W='bois',ceil='flat'
 room(.10,2.89,-9.47,-10.97,0,H,N='marble:emperador',S='marble:emperador',E='tex:emperador',W='marble:emperador',floor='calacatta',skirt=None,ceil='flat',down=.95,dl=16.); vanity(1.25,-9.48,0,0,1.1,top='nero'); wc(.55,-10.95,180,0) if 0 else wc(.45,-10.22,90-0,0) if 0 else wc(.45,-10.96,180,0)
 # sit-out, green entrance and side walkway
 GRP[0]='o3'
-for r in((1.72,-1.52,11.70,0.),(8.75,-8.01,11.70,-1.52),(10.56,-30.11,11.70,-8.01),(0,-30.11,10.56,-28.43)): box(r[0],r[1],-.021,r[2],r[3],-.001,'stone')
-grass(1.78,11.18,-1.50,-.40,.0); grass(1.78,11.2,-.42,-.34,.0) if 0 else None
-hedge(1.78,11.62,-.06,-.38,0,.52,.40,('p_white','p_blush'),fl=9)
-box(1.75,-1.12,.0,11.2,-.40,.012,'deck','x') if 0 else [box(1.95+.74*i,-1.17,-.001,1.95+.74*i+.46,-.62,.046,'stone','x') for i in range(12)]; grass(1.78,11.05,-.40,-.385,0) if 0 else None
-box(8.78,-7.95,-.001,11.2,-1.62,.004,'deck','y')
-for i in range(17): box(8.78+.142*i,-7.95,.003,8.78+.142*i+.136,-1.55,.022,'deck','y')
-hedge(11.22,11.62,-1.0,-7.3,0,.62,.42,('p_magenta','p_magenta','p_blush'),fl=14,trees=((11.50,-1.35,'oak_s',.50),(11.50,-4.3,'oak_s',.55),(11.50,-7.05,'oak_s',.50)))
-grass(10.58,11.36,-8.02,-30.05,0); hedge(11.38,11.62,-7.5,-28.3,0,.46,.34,('p_white','p_blush'),fl=7,dens=.85); grass(2.55,10.58,-28.47,-29.70,0); hedge(.3,11.35,-29.74,-30.04,0,.46,.34,('p_white',),fl=6,dens=.8); box(.05,-29.7,0,2.55,-28.45,.004,'stone')
-for i in range(25): box(10.80,-8.45-.84*i,.0,11.22,-8.45-.84*i-.36,.046,'stone')
+for r in((1.72,-1.585,XE,YF),(8.75,-8.01,XE,-1.585),(10.56,YB,XE,-8.01),(0,YB,10.56,-28.43)): box(r[0],r[1],-.021,r[2],r[3],-.001,'stone')
+HX0,HX1=XE-.50,XE-.09   # planter line along the outer edge
+def frontwalk(z,x1,fl):
+    """wide green walkway from the lift: broad stone slabs in grass, flowers along the glass"""
+    grass(1.80,x1,-1.55,YF-.44,z); hedge(1.80,XE-.10,YF-.09,YF-.44,z,.52,.40,fl,fl=9)
+    n=int((x1-1.95)/1.16)
+    for i in range(n): box(1.92+1.16*i,-1.14,z-.001,1.92+1.16*i+1.06,.42,z+.046,'stone','x')
+def sidewalk(z,ys=-8.10):
+    grass(10.60,XE-.47,ys,YB+.44,z); hedge(XE-.46,XE-.10,ys+.5 if z<1 else ys,-28.6,z,.46,.34,('p_white','p_blush'),fl=7,dens=.85)
+    for i in range(int((ys+28.3)/1.02)+1): box(10.90,ys-.10-1.02*i-.92,z,12.36,ys-.10-1.02*i,z+.046,'stone')
+def backwalk(z):
+    grass(2.55,10.60,-28.47,YB+.44,z); hedge(.3,XE-.12,YB+.42,YB+.10,z,.46,.34,('p_white',),fl=6,dens=.8); box(.05,YB+.44,z,2.55,-28.45,z+.004,'stone')
+    for i in range(10): box(2.72+.80*i,-29.98,z,2.72+.80*i+.70,-28.80,z+.046,'stone')
+frontwalk(0,8.72,('p_white','p_blush')); sidewalk(0); backwalk(0)
+for i in range(int((HX0-8.78)/.142)+3): box(8.78+.142*i,-8.0,.003,8.78+.142*i+.136,YF-.44,.022,'deck','y')
+hedge(HX0,HX1,YF-.46,-7.55,0,.62,.42,('p_magenta','p_magenta','p_blush'),fl=14,trees=((12.98,.35,'oak_s',.50),(12.98,-2.65,'oak_s',.55),(12.98,-5.15,'oak_s',.52),(12.98,-7.3,'oak_s',.50)))
 def cladding(z):
     line('y',10.56,1,-28.3,-8.11,z,z+H-.02,'tex:stonew',None); line('x',-28.43,-1,.1,10.56,z,z+H-.02,'tex:stonew',None)
     for k in range(1,6): line('y',10.5745,1,-28.3,-8.11,z+.6*k-.004,z+.6*k+.004,'tex:charcoal',None)
@@ -232,12 +239,15 @@ def cladding(z):
             y,zz=random.uniform(a+.12,b-.12),z+random.uniform(.22,2.85); kk=random.choice(('bush1','bush3','bush1')); o=put(kk,10.58,y,zz,0,1.); s=random.uniform(.20,.30); o.matrix_world=Matrix.Translation((10.585,y,zz))@Matrix.Rotation(math.pi/2,4,'Y')@Matrix.Rotation(random.random()*6,4,'Z')@Matrix.Diagonal((s,s,s*.55,1))
             if k%3==0: inst(ROSE[random.choice(('p_white','p_blush'))],'fl',Matrix.Translation((10.585+.17,y,zz))@Matrix.Rotation(math.pi/2,4,'Y')@Matrix.Scale(random.uniform(.5,.8),4))
 cladding(0); cladding(F4)
-for i in range(9): downlight(10.95,-9.3-2.25*i,TOP+.045,16,day=.2)
-for i in range(5): downlight(1.6+2.1*i,-28.75,TOP+.045,14,day=.2)
+for i in range(9):
+    for x in(11.1,12.0): downlight(x,-9.3-2.25*i,TOP+.045,12,day=.2)
+for i in range(5): downlight(1.6+2.1*i,-29.1,TOP+.045,14,day=.2)
 for z in(0,F4):
-    for y in ((-16.1,-19.05,-25.95) if z==0 else (-20.5,-25.9)): light("SPOT",(11.15,y,z+3.3),55,.05,rot=(0,math.radians(14),0),spot=60,day=.2)
-for i in range(10): box(3.0+.8*i,-29.32,.0,3.44+.8*i,-28.80,.046,'stone')
-put('sofa',9.34,-6.42,.022,90,.84); 
+    for y in ((-16.1,-19.05,-25.95) if z==0 else (-20.5,-25.9)): light("SPOT",(11.5,y,z+3.3),60,.05,rot=(0,math.radians(18),0),spot=60,day=.2)
+# sit-out lounge: three sofas, two armchairs and the jhula facing the grand door
+rug(10.75,-.72,2.9,2.3,'rug_ivory',.022); put('sofa',11.98,-.72,.024,-90,.88); put('lounge',10.10,.30,.024,6,1.04,{'abric':'v_mustard','heen':'v_mustard'}); put('lounge',11.02,.30,.024,-6,1.04,{'abric':'v_mustard','heen':'v_mustard'}); drum(10.62,-.80,.024,.40,.36); vasefl(10.62,-.80,.384,'goldp',.15,('p_white','p_blush'),.10)
+rug(10.55,-6.55,3.0,2.6,'rug_ivory',.022); put('sofa',9.36,-6.58,.024,90,.88); put('curve',12.02,-6.35,.024,-90,.84,{'*':'v_emerald'}); drum(10.38,-6.55,.024,.36,.38,'nero'); lathe((10.38,-6.55,.404),[(0,.01),(.10,.01),(.15,.05),(.155,.05),(.10,.0),(0,0)],'goldp',40)
+
 # jhula: carved walnut swing on brass rods
 def jhula(x,y,z,rot,top,w=1.55,m='v_ivory'):
     M=L(x,y,rot,z); sh=.46; box(-w/2,-.33,sh-.05,w/2,.33,sh,'walnut','x',M=M); box(-w/2,-.345,sh-.075,w/2,-.33,sh+.005,'goldp',M=M); box(-w/2,.29,sh,w/2,.33,sh+.52,'walnut','x',M=M); 
@@ -252,25 +262,27 @@ def jhula(x,y,z,rot,top,w=1.55,m='v_ivory'):
             for k in range(9): c=p+d*(k+.6)/9.3; lathe((0,0,0),[(0,-.035),(.016,-.028),(.026,0),(.016,.028),(0,.035)],'goldp',14,M=M@Matrix.Translation(c)@d.to_track_quat('Z','Y').to_matrix().to_4x4())
         box(sx*(w/2+.035)-.03,-.28,sh-.055,sx*(w/2+.035)+.03,.30,sh-.03,'goldp',M=M)
     for sx in(-1,1): box(sx*(w/2+.035)-.06,-.12,top-z-.03,sx*(w/2+.035)+.06,.12,top-z,'goldp',M=M)
-jhula(10.28,-2.15,.022,0,H-.02)
-drum(10.28,-6.42,.022,.30,.40,'nero'); vasefl(10.28,-6.42,.422,'goldp',.14,('p_white','p_magenta'),.09); cyl((9.05,-5.02-.0,.022),.0,.0,'goldp',3) if 0 else None
-bigpot(9.55,-7.55,.022,'bush1',.62,.22,.50,'goldp'); put('caladium',9.02,-2.45,.022,30,.62); put('caladium',10.10,-7.62,.022,30,.62)
-for i in range(22): box(8.75+.134*i,-8.0,H-.02,8.75+.134*i+.128,-1.55,H+.04,'deck','y')
-box(1.72,-1.55,H-.02,11.7,0,H+.04,'ceil'); box(10.56,-28.4,H-.02,11.7,-8.0,H+.04,'ceil'); box(0,-30.11,H-.02,11.7,-28.4,H+.04,'ceil')
-for y in(-2.4,-4.0,-5.6,-7.2):
-    for x in(9.5,10.9): downlight(x,y,H-.02,20,day=.25)
-for i in range(6): downlight(2.6+1.55*i,-.75,H-.02,16,day=.2)
-for i in range(9): downlight(11.1,-9.4-2.2*i,H-.02,12,day=.2)
-for i in range(4): downlight(3.4+2.*i,-29.1,H-.02,12,day=.2)
+jhula(11.92,-3.55,.022,-90,H-.02,1.62)
+bigpot(9.12,-5.28 if 0 else -2.42,.022,'bush1',.62,.20,.46,'goldp'); bigpot(9.2,-7.72 if 0 else -.0+.45,.022,'oak_s',.60,.22,.46,'ceramic'); put('caladium',12.25,-4.75,.022,30,.62); put('caladium',12.25,-7.55,.022,80,.62); put('caladium',12.25,-2.35,.022,10,.60)
+for i in range(32): box(8.75+.136*i,-8.0,H-.02,8.75+.136*i+.130,YF,H+.04,'deck','y')
+box(1.72,-1.55,H-.02,8.75,YF,H+.04,'ceil'); box(10.56,-28.4,H-.02,XE,-8.0,H+.04,'ceil'); box(0,YB,H-.02,XE,-28.4,H+.04,'ceil')
+for y in(.2,-1.2,-2.6,-4.2,-5.8,-7.2):
+    for x in(9.5,10.8,12.0): downlight(x,y,H-.02,18,day=.25)
+for i in range(6): downlight(2.6+1.2*i,-.35,H-.02,18,day=.2)
+for i in range(9):
+    for x in(11.1,12.1): downlight(x,-9.4-2.2*i,H-.02,11,day=.2)
+for i in range(4): downlight(3.4+2.*i,-29.4,H-.02,14,day=.2)
 for y in(-10.7,-15.55,-16.62,-18.55,-19.6,-22.0,-22.65,-24.7,-27.3): sconce('y',10.58,1,y,2.05,day=.3)
-for y in(-9.6,-12.4,-15.2,-18.0,-20.8,-23.6,-26.4): box(11.60,y-.045,0,11.68,y+.045,1.35,'nero'); box(11.590,y-.03,1.05,11.602,y+.03,1.28,'shade'); light('POINT',(11.52,y,1.17),4.,.05,day=.2)
-box(11.225,-7.28,.05,11.229,-1.02,.06,'led')
+for y in(-9.6,-12.4,-15.2,-18.0,-20.8,-23.6,-26.4): box(12.99,y-.045,0,13.07,y+.045,1.35,'nero'); box(12.98,y-.03,1.05,12.992,y+.03,1.28,'shade'); light('POINT',(12.90,y,1.17),4.,.05,day=.2)
+box(HX0-.012,-7.5,.05,HX0-.006,YF-.5,.06,'led'); box(1.85,YF-.452,.05,8.7,YF-.446,.06,'led')
 line('y',8.75,1,-8.01,-1.585,0,H,'tex:stonew',None); line('y',1.72,1,-1.5,0,0,H,'tex:nero',None) if 0 else None
 sconce('y',8.768,1,-5.75-.0,2.3,day=.3) if 0 else None
-sconce('y',8.768,1,-2.45,2.15,day=.3); sconce('y',8.768,1,-7.75,2.15,day=.3); frameart('y',8.768,1,-6.42,1.30,1.7,1.0,'tide')
+sconce('y',8.768,1,-2.35,2.15,day=.3); sconce('y',8.768,1,-7.75,2.15,day=.3); frameart('y',8.768,1,-6.55,1.35,1.9,1.05,'tide')
 for z in(0,F4):
     GRP[0]='rail'
-    rail((1.74,-.03),(11.67,-.03),z,1.10,shoe='steel',top='steel',pan=1.4); rail((11.67,-.03),(11.67,-30.08),z,1.10,shoe='steel',top='steel',pan=1.5); rail((.0,-30.08),(11.67,-30.08),z,1.10,shoe='steel',top='steel',pan=1.5); rail((.02,-28.4),(.02,-30.08),z,1.10,shoe='steel',top='steel')
+    a_,b_,c_=XE-.03,YF-.03,YB+.03; rail((1.76,b_),(a_,b_),z,1.10,shoe='steel',top='steel',pan=1.4); rail((1.76,.0),(1.76,b_),z,1.10,shoe='steel',top='steel'); rail((a_,b_),(a_,c_),z,1.10,shoe='steel',top='steel',pan=1.5); rail((.0,c_),(a_,c_),z,1.10,shoe='steel',top='steel',pan=1.5); rail((.02,-28.4),(.02,c_),z,1.10,shoe='steel',top='steel')
+for q in ('Cube','Light','Camera'):
+    if q in D.objects: D.objects.remove(D.objects[q])
 exec(open('house4.py').read())
 exec(open('outside.py').read())
 build_walls(); flush()

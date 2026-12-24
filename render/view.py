@@ -16,7 +16,7 @@ def mode(k):
     for m in bpy.data.materials:
         if m.use_nodes:
             for n in m.node_tree.nodes:
-                if n.type=='EMISSION' and n.label.startswith('EM') and n.label[2:3].isdigit(): st=float(n.label[2:]); n.inputs[1].default_value=st*(.55 if day else 1.)*(.0 if (day and m.name=='farwin') else 1)
+                if n.type=='EMISSION' and n.label.startswith('EM') and n.label[2:3].isdigit(): st=float(n.label[2:]); n.inputs[1].default_value=st*(.55 if day else 1.)*(.0 if (day and m.name in('farwin','nearwin')) else 1)
 SUNROT=-60; LK=1.
 def doors(opened):
     for o in S.objects:
@@ -31,10 +31,13 @@ def shot(n,c,W,H,spp,out,md='day'):
     S.render.resolution_x,S.render.resolution_y=W,H; S.cycles.samples=spp; S.render.filepath=out; t=time.time(); bpy.ops.render.render(write_still=True); print('RT',n,md,round(time.time()-t),flush=True)
 F=3.96; E=1.6
 C=dict(
- arrive=dict(evn=.9,p=(2.2,-.85,E),t=(9,-.95,1.5),mm=18),
- sitout=dict(p=(9.35,-.75,E),t=(9.95,-7,1.5),mm=18),
- sitview=dict(evn=.8,p=(9.0,-7.35,1.6),t=(10.55,-2.6,1.5),mm=17),
- door7=dict(p=(11.05,-5.3,1.55),t=(8.75,-3.85,1.75),mm=16,open=0),
+ arrive=dict(evn=.9,p=(2.05,-.5,E),t=(9,-.35,1.45),mm=17),
+ lift=dict(ev=.35,evn=.9,p=(1.45,-1.28,1.55),t=(-.6,.85,1.5),mm=15),
+ lifto=dict(ev=.2,evn=.8,p=(6.3,.45,1.55),t=(.9,-.8,1.6),mm=22),
+ sitout=dict(ev=.2,evn=.8,p=(9.0,-1.25,1.6),t=(11.7,-6.2,1.35),mm=16),
+ lounge=dict(ev=.2,evn=.8,p=(9.0,-4.6,1.6),t=(12.0,.0,1.35),mm=17),
+ sitview=dict(ev=.2,evn=.8,p=(10.95,-7.85,1.65),t=(10.75,-1.0,1.35),mm=17),
+ door7=dict(p=(12.0,-4.9,1.6),t=(8.75,-3.85,1.75),mm=16,open=0),
  drawing=dict(p=(7.9,-7.4,E),t=(3.6,-3.6,2.5),mm=17,ev=.35),
  drawing2=dict(p=(8.2,-3.95,E),t=(1.0,-5.2,3.0),mm=16,ev=.35),
  stairs=dict(p=(5.6,-6.9,1.6),t=(.6,-6.2,2.3),mm=18,ev=.35),
@@ -45,12 +48,20 @@ C=dict(
  kitchen=dict(p=(7.95,-25.7,1.6),t=(9.9,-23.2,1.35),mm=16,ev=.75),
  master=dict(p=(4.2,-22.0,1.55),t=(1.3,-18.2,1.4),mm=18,ev=.75),
  bath=dict(p=(2.35,-22.75,1.5),t=(.3,-23.3,1.35),mm=16,ev=.75),
- walk=dict(evn=.9,p=(10.98,-23.2,1.6),t=(10.95,-9,1.5),mm=20),
+ walk=dict(evn=.9,p=(11.75,-22.6,1.6),t=(11.55,-9,1.5),mm=19),
+ walk4=dict(evn=.9,p=(11.6,-9.0,F+1.6),t=(11.6,-22,F+1.5),mm=19),
  void4=dict(p=(6.2,-8.6,F+1.6),t=(3.6,-3.4,F+.4),mm=17,ev=.35),
- terrace=dict(evn=.6,p=(10.1,-.7,F+1.6),t=(9.75,-8,F+1.6),mm=18,open=0),
+ terrace=dict(evn=.6,p=(10.75,.35,F+1.6),t=(10.15,-8,F+1.55),mm=17,open=0),
  living4=dict(p=(9.6,-8.8,F+1.6),t=(6.3,-14.4,F+1.4),mm=18,ev=.75),
  bed2=dict(p=(9.9,-20.9,F+1.6),t=(5.2,-23.6,F+1.4),mm=18,ev=.75),
  grasst=dict(p=(4.2,-.85,1.2),t=(5.6,-.9,0),mm=24,flat=0),
+ guest=dict(p=(3.5,-15.35,1.55),t=(1.75,-11.2,1.4),mm=15,ev=.75),
+ bed3=dict(p=(3.75,-14.0,F+1.55),t=(1.75,-10.0,F+1.4),mm=16,ev=.75),
+ pantry=dict(p=(5.2,-20.0,F+1.6),t=(9.9,-18.2,F+1.35),mm=17,ev=.75),
+ dressing=dict(p=(7.0,-25.6,F+1.6),t=(9.6,-28.0,F+1.3),mm=16,ev=1.2),
+
+ master4=dict(p=(4.2,-22.0,F+1.55),t=(1.3,-18.2,F+1.4),mm=18,ev=.75),
+ facade2=dict(p=(33,19,3.0),t=(7.2,-12.2,.9),mm=34,flat=0,evn=.9),
  facade=dict(p=(27,15.5,-2.5),t=(7.5,-6,1.6),mm=26,flat=0,evn=.5),
 )
 if __name__=='__main__':
