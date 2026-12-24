@@ -73,7 +73,7 @@ const VS=`attribute float e;varying vec3 vP;varying float vE;void main(){vP=posi
 const FS=`precision highp float;uniform sampler2D m;varying vec3 vP;varying float vE;void main(){vec3 d=normalize(vP);vec2 u=vec2(atan(d.x,-d.z)*.15915494+.5,acos(clamp(d.y,-1.,1.))*.31830989);gl_FragColor=vec4(texture2D(m,u).rgb,max(.012,vE*vE));}`;
 const blank=new T.DataTexture(new Uint8Array([16,23,22,255]),1,1);blank.needsUpdate=true;
 const G={},TX={},order=[];let night=false;
-async function bmp(u,n=3){try{const r=await fetch(u+'?v=2');if(!r.ok)throw Error(u);return await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})}catch(e){if(n<=0)throw e;await new Promise(r=>setTimeout(r,900*(4-n)));return bmp(u,n-1)}}
+async function bmp(u,n=3){try{const r=await fetch(u+'?v=3');if(!r.ok)throw Error(u);return await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})}catch(e){if(n<=0)throw e;await new Promise(r=>setTimeout(r,900*(4-n)));return bmp(u,n-1)}}
 cv.addEventListener('webglcontextrestored',()=>location.reload());
 function geo(k){return G[k]||(G[k]=(async()=>{const b=await bmp(`z/${k}.png`),w=b.width,h=b.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const d=x.getImageData(0,0,w,h).data;
   const at=(i,j)=>{i=((i%w)+w)%w;j=Math.max(0,Math.min(h-1,j));const o=(j*w+i)*4;return 9830.25/Math.max(1,d[o+1]*256+d[o+2])};

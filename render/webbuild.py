@@ -20,7 +20,7 @@ for k in have:
         o=f'{OUT}/p/{k}_{m[0]}.jpg'; s=f(k,m)
         if os.path.exists(o) and os.path.getmtime(o)>os.path.getmtime(s): continue
         a=fin(cv2.imread(s),con=.26,lift=LF.get(k,.05)); cv2.imwrite(o,a,[1,86]); cv2.imwrite(f'{OUT}/l/{k}_{m[0]}.jpg',cv2.resize(a,(768,384),interpolation=3),[1,70])
-R='a0 a1 a3 s1 d1 st0 h1 l0 dn1 k2 nz gb m2 mb ut b1 u1 g9 v1 n1 q1 w2 r2 r5 t2 t6 e2'.split(); TR='a0 a1 a2 a3 s1 d1 d4 st0 sm sl u0 u1 g9 v1 v3 n1 w2 r2 t2 t3'.split()
+R='a0 a1 a3 s1 d1 st0 h1 l0 dn1 k2 nz gb m2 mb ut x0 b1 u1 g9 v1 n1 q1 w2 r2 r5 t2 t6 e2 x4'.split(); TR='a0 a1 a2 a3 s1 d1 d4 st0 sm sl u0 u1 g9 v1 v3 n1 w2 r2 t2 t3'.split()
 seen=set(); RR=[]
 for k in R:
     if k in have and N[k]['label'] not in seen: seen.add(N[k]['label']); RR.append(k)

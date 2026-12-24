@@ -16,6 +16,7 @@ def svg(z):
     if z>1: s.append('<rect x="13" y="16" width="73" height="64" fill="#c9bfae"/><path d="M13 16L86 80M86 16L13 80" stroke="#8c816e" stroke-width=".7"/>')
     for i in range(17): s.append(f'<path d="M1 {31.7+2.8*i:.1f}H13" stroke="#8a6a4a" stroke-width=".8"/>')
     for i in range(8): s.append(f'<path d="M{15+2.7*i:.1f} 80.5V93" stroke="#8a6a4a" stroke-width=".8"/>')
+    s.append('<path d="'+''.join(f'M1.5 {246.6+2.7*i:.1f}H11.8M13.2 {246.6+2.7*i:.1f}H23.8' for i in range(12))+'M12.5 246V279" stroke="#8a6a4a" stroke-width=".8" fill="none"/>')
     for ax,c,a,b,z0,z1,t in W:
         if z0-.1<=z<z1-1.2 and z1>z+3: s.append(f'<rect x="{X(a) if ax=="x" else X(c-t)}" y="{Y(c+t) if ax=="x" else Y(b)}" width="{X(b-a) if ax=="x" else X(2*t)}" height="{X(2*t) if ax=="x" else X(b-a)}" fill="#1c2724"/>')
     for ax,c,a,b,z0,z1,k in O:
