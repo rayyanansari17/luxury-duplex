@@ -9,7 +9,8 @@ k.clip_start=.02; k.clip_end=700; o=bpy.data.objects.new('dep',k); S.collection.
 try: r.image_settings.media_type='MULTI_LAYER_IMAGE'
 except Exception as e: pass
 r.image_settings.file_format='OPEN_EXR_MULTILAYER'
-for g in('glass','glassw'):
+m=bpy.data.materials.get('glassw'); nt=m.node_tree; out=[x for x in nt.nodes if x.type=='OUTPUT_MATERIAL'][0]; e=nt.nodes.new('ShaderNodeBsdfDiffuse'); nt.links.new(e.outputs[0],out.inputs[0])
+for g in('glass',):
     m=bpy.data.materials.get(g)
     if m: nt=m.node_tree; out=[x for x in nt.nodes if x.type=='OUTPUT_MATERIAL'][0]; tr=[x for x in nt.nodes if x.type=='BSDF_TRANSPARENT'][0]; nt.links.new(tr.outputs[0],out.inputs[0])
 for n in sys.argv[1:] or d:

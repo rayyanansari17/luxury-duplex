@@ -15,7 +15,7 @@ for k,(y,q) in V.items():
     if k in N: t=np.radians(y); N[k]['look']=[round(float(N[k]['p'][0]+3*np.sin(t)),3),round(float(N[k]['p'][1]+3*np.cos(t)),3)]; N[k]['pit']=round(float(np.radians(q)),3)
 LF=dict(q0=.34,cl=.30,w3=.30,r3=.18,r4=.18,sr=.2,k4=.2,ct=.22,q2=.2)
 for k in have:
-    shutil.copy(f'depth/{k}.png',f'{OUT}/z/{k}.png')
+    shutil.copy(f'depth2/{k}.png',f'{OUT}/z/{k}.png')
     for m in('day','night'):
         o=f'{OUT}/p/{k}_{m[0]}.jpg'; s=f(k,m)
         if os.path.exists(o) and os.path.getmtime(o)>os.path.getmtime(s): continue
