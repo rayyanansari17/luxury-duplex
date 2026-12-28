@@ -98,7 +98,7 @@ simple('gold',(.78,.55,.27),.24,1.,bs=300,bst=.03); simple('goldp',(.86,.62,.30)
 simple('mirror',(.93,.94,.94),.005,1.); simple('ceramic',(.86,.86,.85),.07,Coat_Weight=.6,Coat_Roughness=.03); simple('soil',(.035,.022,.014),.95,bs=60,bst=1.); simple('planter',(.60,.565,.51),.6,nz=3,bs=90,bst=.15); simple('charcoal',(.045,.045,.047),.45)
 simple('conc',(.42,.40,.37),.85,nz=.7); simple('asph',(.055,.055,.058),.9,nz=2); simple('lawn',(.05,.095,.022),.95,nz=.6)
 def velvet(name,c,r=.85,sheen=.7,bs=420,bst=.12):
-    s=N(name); q=s.noise(s.pos(),9,4).outputs[0]; col=s.mix(s.rng(q,.3,.7),tuple(x*.78 for x in c),tuple(min(1,x*1.18) for x in c)); s.pbr(col,r,nrm=s.bump(s.noise(s.pos(),bs,2).outputs[0],bst,.0015),Sheen_Weight=sheen,Sheen_Roughness=.35,Sheen_Tint=tuple(min(1,x*2+.15) for x in c)); return s.m
+    s=N(name); q=s.noise(s.pos(),9,4).outputs[0]; col=s.mix(s.rng(q,.3,.7),tuple(x*.90 for x in c),tuple(min(1,x*1.08) for x in c)); s.pbr(col,r,nrm=s.bump(s.noise(s.pos(),bs,2).outputs[0],bst,.0015),Sheen_Weight=sheen,Sheen_Roughness=.35,Sheen_Tint=tuple(min(1,x*2+.15) for x in c)); return s.m
 velvet('v_emerald',(.012,.095,.062)); velvet('v_ivory',(.70,.64,.55),sheen=.3); velvet('v_teal',(.018,.085,.105)); velvet('v_rust',(.36,.12,.045)); velvet('v_mustard',(.50,.30,.07)); velvet('v_blush',(.56,.36,.30)); velvet('v_taupe',(.30,.25,.20),sheen=.4); velvet('v_navy',(.018,.030,.075)); velvet('linen',(.74,.70,.62),.9,.15,250,.3); velvet('greyfab',(.33,.32,.31),.9,.2,260,.3)
 def carpet(name,a,b,sc):
     s=N(name); p=s.pos(); w=s.noise(p,.9,4,.6); q=s.noise(s.vm('ADD',p,s.vm('SCALE',w.outputs['Color'],scale=1.4)),sc,3,.5).outputs[0]; c=s.mix(s.rng(q,.42,.58),a,b); f=s.noise(p,520,2).outputs[0]; s.pbr(s.mix(s.rng(f,.3,.7),s.mix(1.,c,(.8,.8,.8),'MULTIPLY'),c),.95,nrm=s.bump(f,.6,.004),Sheen_Weight=.3); return s.m
@@ -156,7 +156,7 @@ def box(x0,y0,z0,x1,y1,z1,m,grain=None,M=None,uvfit=None):
 def rbox(c,s,r,m,M=None,seg=3,puff=0.):
     """soft box (cushions, upholstery)"""
     n=seg; sx,sy,sz=[q/2 for q in s]; pts=[];fs=[]; import itertools
-    k=6
+    k=12 if (r>=.04 and max(s)<1.3) else 6
     def sp(u): return u
     g=np.linspace(-1,1,k+1); idx={}
     def vid(p):

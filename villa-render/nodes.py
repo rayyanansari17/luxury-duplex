@@ -1,17 +1,40 @@
-import json; q=.3048
-N={}
-def n(k,x,y,label,look,t=1,z=0): N[k]=dict(p=[round(x*q,3),round(y*q,3),round(z+1.55,3)],label=label,look=[round(look[0]*q,3),round(look[1]*q,3)],t=t,f=1)
-n('g0',45.5,27.85,'Garden entrance',(36,27.6)); n('e0',38.6,27.85,'Garden entrance',(30,27.6),1); n('p0',33.6,27.85,'Entrance and lift',(28,31)); n('p1',28.45,27.9,'Stairs',(28.4,36),2)
-n('h0',33.7,23.2,'Hall',(28,14)); n('h1',28.0,22.2,'Hall',(31,13)); n('h2',24.6,14.9,'Hall',(32,21)); n('ps',24.6,27.6,'Passage',(15,31),2); n('bt',24.3,34.6,'Powder room',(24.6,38),2)
-n('lv1',19.8,27.3,'Living room',(13,35)); n('lv2',14.2,27.6,'Living room',(18,36)); n('lv3',9.1,28.3,'Living room',(20,32),2); n('lv4',9.05,34.7,'Balcony door',(4,35.5),2); n('bal',5.6,35.6,'Balcony',(2,38))
-n('d1',22.1,15.3,'Dining',(16,11)); n('d2',21.9,9.6,'Dining',(16,14.5)); n('d4',14.5,9.6,'Dining',(20,15)); n('d5',14.5,15.9,'Dining',(21,10.5),2)
-n('k0',21.2,18.9,'Kitchen',(14,23)); n('k1',18.6,20.9,'Kitchen',(13.5,20.5))
-n('b0',11.3,14.7,'Green bedroom',(3,21)); n('b2',10.0,19.4,'Green bedroom',(0,19.4),2); n('b3',6.6,24.3,'Green bedroom',(9,15)); n('bb',4.1,28.5,'Large bathroom',(5.5,32.9))
-n('a0',11.5,10.1,'Blue bedroom',(4,2),2); n('a1',10.2,9.75,'Blue bedroom',(5,2)); n('a2',1.5,9.75,'Blue bedroom',(8,3)); n('a3',11.5,4.0,'Blue bedroom',(3,8),2)
-n('m0',24.8,10.0,'Master bedroom',(31,2),2); n('m1',25.0,5.6,'Master bedroom',(34,7)); n('m2',34.6,9.75,'Master bedroom',(27,2))
-n('ba',16.55,5.9,'Bathroom',(15,.5)); n('dr',20.6,5.3,'Dressing room',(21.6,.5))
-E_='g0-e0 e0-p0 p0-p1 p0-h0 h0-h1 h1-h2 h1-ps ps-bt ps-lv1 lv1-lv2 lv2-lv3 lv3-lv4 lv4-bal h2-d1 d1-d2 d2-d4 d4-d5 d5-d1 d1-k0 k0-k1 d5-b0 b0-b2 b2-b3 b3-bb d4-a0 a0-a1 a1-a2 a1-a3 d2-m0 m0-m1 m0-m2 d4-ba d2-dr'.split()
-ED=[e.split('-') for e in E_]
-for a,b in ED: assert a in N and b in N,(a,b)
-json.dump(dict(nodes=N,edges=ED),open('nodes.json','w'))
-if __name__=='__main__': print(len(N),len(ED))
+import json,cv2,numpy as np
+q=.3048; G=json.load(open('grid.json')); c,x0,y0=G['c'],G['x0'],G['y0']; walk=cv2.imread('walk.png',0)>0; eye=cv2.imread('eye.png',0)>0; low=cv2.imread('low.png',0)
+clr=cv2.distanceTransform((low==0).astype(np.uint8),cv2.DIST_L2,5)*c
+P=np.argwhere(walk)[::1]; S=P[(P[:,0]%3==0)&(P[:,1]%3==0)]; C=P[(P[:,0]%2==0)&(P[:,1]%2==0)]
+def los(a,b):
+    n=int(max(abs(a-b))*1.5)+2; t=np.linspace(0,1,n)[:,None]; p=np.round(a+(b-a)*t).astype(int); return not eye[p[:,0],p[:,1]].any()
+MAN=dict(h0=(33.7,23.4),h1=(28.2,21.6),h2=(24.8,16.9),p0=(33.5,27.85),lv2=(14.6,27.5),d0=(18.2,12.0),k0=(20.9,20.7),b1=(9.8,15.0),a1=(9.9,9.75),m1=(26.4,9.75),bal=(5.6,35.7),bb=(4.3,28.4),ba=(16.3,5.6),dr=(20.6,5.0),bt=(24.4,34.3),cm=(38.5,35.4))
+import sys; Rc=float(sys.argv[1]) if len(sys.argv)>1 else .95
+def cell(x,y): return np.array([round((y*q-y0)/c-.5),round((x*q-x0)/c-.5)])
+N={k:cell(*v) for k,v in MAN.items()}
+cov=np.zeros(len(S),bool); D=lambda a,B:np.hypot(*(B-a).T)*c
+def cover(p): d=D(p,S); r=np.zeros(len(S),bool); [r.__setitem__(i,los(p,S[i])) for i in np.where(d<Rc)[0]]; return r
+for k,p in N.items():
+    if not walk[tuple(p)]: d=D(p,P); N[k]=P[d.argmin()]; print(k,'moved',round(d.min(),2))
+    cov|=cover(N[k])
+W_=np.array([min(clr[tuple(p)],.6) for p in C]); K={}
+i=0
+while cov.mean()<.985:
+    best=(-1,None)
+    for j,p in enumerate(C):
+        d=D(p,S); g=(d<Rc)&~cov
+        if g.sum()*(.6+W_[j])<=best[0]: continue
+        idx=np.where(g)[0]; n=sum(los(p,S[t]) for t in idx); s=n*(.6+W_[j])
+        if s>best[0]: best=(s,j,n)
+    if best[2]<4: break
+    N[f'n{i:02d}']=C[best[1]]; cov|=cover(C[best[1]]); i+=1
+for a in [k for k in N if k[0]=='n' and k[1:].isdigit()]:
+    if any(b!=a and np.hypot(*(N[a]-N[b]))*c<.32 for b in N): print('drop',a); del N[a]
+ROOMS=[('Hall',"12'5\" × 12'5\"",23.2,13,36,25.6),('Living room',"13'1\" × 12'2\"",8,25.9,21.6,38.3),('Kitchen',"9'10\" × 7'10\"",13.2,17.4,23.2,25.6),('Green bedroom',"12'10\" × 12'6\"",-.3,12.9,13.1,25.6),('Blue bedroom',"12'10\" × 12'6\"",-.3,-.3,13.1,12.7),('Master bedroom',"12'6\" × 12'6\"",23.2,-.3,36.2,12.8),('Bathroom',"4'7\" × 7'10\"",13.1,-.3,18.1,8.1),('Dressing room',"4'7\" × 7'10\"",18.1,-.3,23.2,8.1),('Dining and lobby','',13.0,8.0,23.6,17.5),('Large bathroom',"7'7\" × 6'11\"",-.3,25.6,7.9,33.2),('Balcony','',-.3,33.2,7.9,38.4),('Powder room',"4'3\" × 5'7\"",22,32.3,26.6,38.4),('Passage','',21.5,25.6,26.6,32.4),('Landing, lift and stairs',"Lift 5'1\" × 4'7\"",26.6,25.6,41,38.5)]
+def room(x,y):
+    for r in ROOMS:
+        if r[2]<=x/q<=r[4] and r[3]<=y/q<=r[5]: return r[0]
+    return '?'
+O={}
+for k,(j,i_) in N.items(): x,y=x0+c*(i_+.5),y0+c*(j+.5); O[k]=dict(p=[round(x,3),round(y,3),1.55],label=room(x,y),look=[x,y+1],t=1,f=1)
+json.dump(dict(nodes=O,edges=[],rooms=ROOMS),open('nodes.json','w')); from collections import Counter
+print(len(O),'coverage',round(cov.mean(),3),dict(Counter(v['label'] for v in O.values())))
+v=cv2.cvtColor((walk*120).astype(np.uint8),8); v[low>0]=(200,200,200); v=cv2.resize(v,None,fx=4,fy=4,interpolation=0)
+for k,(j,i_) in N.items(): cv2.circle(v,(i_*4+2,j*4+2),7,(0,0,255),-1)
+cv2.imwrite('t/nodes.png',v[::-1])

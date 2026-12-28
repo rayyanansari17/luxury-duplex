@@ -224,5 +224,5 @@ def closedrobe(ax,c,d,a,b,h=2.75,dep=.50,m='walnut',n=None,mid='fluted'):
             wb(ax,c+d*(dep-.03),c+d*(dep-.006),p,q,.07,h,m,'z'); g=int((q-p-.10)/.045)
             for j in range(g): x=p+.05+(q-p-.10)*(j+.5)/g; wb(ax,c+d*(dep-.008),c+d*(dep+.006),x-.0145,x+.0145,.90,h-.10,m,'z')
             wb(ax,c+d*(dep-.008),c+d*(dep+.008),p+.04,q-.04,.885,.893,'goldp')
-        for r in((p,p+.010,.07,h),(q-.010,q,.07,h),(p,q,.07,.080),(p,q,h-.010,h)): wb(ax,c+d*(dep-.03),c+d*(dep+.002),*r,'goldp')
+        for r in((p,p+.010,.080,h-.010),(q-.010,q,.080,h-.010),(p,q,.07,.080),(p,q,h-.010,h)): wb(ax,c+d*(dep-.03),c+d*(dep+.002),*r,'goldp')
         x=(q-.045) if i<n/2 else (p+.045); wb(ax,c+d*dep,c+d*(dep+.028),x-.007,x+.007,.95,1.55,'goldp')

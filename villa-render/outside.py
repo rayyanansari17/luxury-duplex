@@ -1,78 +1,56 @@
-# ================= outside: sand villa, garden, palms, neighbours =================
-GRP[0]='out'; GZ=-.16; emit('nearwin',(1.,.72,.42),.9); o0=-.66*q; ox1=36.66*q; oy1=38.83*q
+# ================= outside: an upper-floor flat, looking over a Saudi city =================
+GRP[0]='out'; GZ=-14.4; emit('nearwin',(1.,.72,.42),.9); o0=-.66*q; ox1=36.66*q; oy1=38.83*q; ox2=40.86*q
 def clad(ax,c,d,a,b,z0,z1,m='sandw'): line(ax,c,d,a,b,z0,z1,'tex:'+m,None)
-PH=4.15
-for (ax,c,d,a,b,z) in(('x',o0,-1,o0,ox1,PH),('y',o0,-1,o0,oy1,PH),('x',oy1,1,o0,26.41*q,PH),('x',oy1,1,26.41*q,ox1,7.1),('y',ox1,1,o0,26*q,PH),('y',ox1,1,29.69*q,oy1,7.1)): clad(ax,c,d,a,b,GZ,z)
-clad('y',26.41*q,-1,29.69*q,oy1,H+.3,7.1); clad('x',29.51*q,-1,26.41*q,ox1,H+.3,7.1)
-box(ox1-.02,26*q,H-.02,ox1+.018,29.69*q,PH,'sandw')   # over the porch opening
-for (ax,c,d,a,b,z) in(('x',o0,-1,o0,ox1,PH),('y',o0,-1,o0,oy1,PH),('x',oy1,1,o0,26.41*q,PH),('y',ox1,1,o0,29.69*q,PH),('x',oy1,1,26.41*q,ox1,7.1),('y',ox1,1,29.69*q,oy1,7.1)):
-    wb(ax,c,c+d*.06,a-.06,b+.06,z-.03,z+.03,'sandl')   # band and stepped Najdi crown
-    n=int((b-a)/.42); s=(b-a)/n
-    for i in range(n):
-        x=a+s*(i+.5)
-        for w_,h0,h_ in((.17,0,.12),(.115,.12,.24),(.055,.24,.36)): wb(ax,c-d*.10,c+d*.02,x-w_,x+w_,z+.03+h0,z+.03+h_,'sandl')
-    k=int((b-a)/.24); s=(b-a)/k
-    for i in range(k): x=a+s*(i+.5); P=[(x-.08,z-.42),(x+.08,z-.42),(x,z-.25)]; add('walnutd',[((u,c+d*.022,w_) if ax=='x' else (c+d*.022,u,w_)) for u,w_ in P],[(0,1,2)],None)
-box(o0+.05,o0+.05,H+.28,ox1-.05,29.6*q,H+.33,'conc'); box(o0+.05,29.6*q,H+.28,26.5*q,oy1-.05,H+.33,'conc')
-for ax,c,a,b,z0,z1,mu in WIN:   # bronze surrounds and carved screens beside each window
+for (ax,c,d,a,b) in(('x',o0,-1,o0,ox1),('y',o0,-1,o0,oy1),('x',oy1,1,o0,ox2),('y',ox1,1,o0,25.4*q),('y',ox2,1,25.4*q,oy1),('x',25.4*q,-1,ox1,ox2)): clad(ax,c,d,a,b,-.4,3.75)
+box(o0,o0,GZ,ox1,oy1,-.62 if 0 else -3.7,'sandw'); box(o0,o0,-3.7,26.4*q,oy1,-.36,'sandw'); box(26.4*q,o0,-3.7,ox1,29.6*q,-.36,'sandw'); box(ox1,25.4*q,GZ,ox2,oy1,-3.7,'sandw'); box(ox1,25.4*q,-3.7,ox2,35.2*q,-.05,'sandw')
+box(o0-.1,o0-.1,3.75,ox1+.1,29.6*q,4.1,'sandl'); box(o0-.1,29.6*q,3.75,26.4*q,oy1+.1,4.1,'sandl')
+for ax,c,a,b,z0,z1,mu in WIN:
     if c==33.255: continue
     s=1 if c>0 else -1; cc=c*q+s*.10; fr=.07
     for r in((a*q-fr,a*q,z0-fr,z1+fr),(b*q,b*q+fr,z0-fr,z1+fr),(a*q,b*q,z1,z1+fr),(a*q,b*q,z0-fr,z0)): wb(ax,cc,cc+s*.10,*r,'walnutd')
-    if z0<1.5 and b-a<30:
-        for (u,v) in((a*q-.52,a*q-.10),(b*q+.10,b*q+.52)):
-            if u>o0+.05 and v<(ox1 if ax=='x' else oy1)-.05 and not(c==36.33 and v>25.7*q): lattice(ax,cc+s*.02,u,v,z0-.02,z1+.02,.42,'jaliw',2,.012,s,'walnutd',.04,'sandl')
-# porch
-box(ox1-.02,25.9*q,GZ,ox1+1.7,29.8*q,-.001,'pavet'); box(ox1+1.7,25.9*q,GZ,ox1+2.05,29.8*q,GZ+.08,'pavet')
-for y in(26*q,29.69*q): wb('y',ox1-.02,ox1+.10,y-.09,y+.09,0,H-.02,'nero'); wb('y',ox1+.10,ox1+.106,y-.095,y-.085,0,H-.02,'goldp')
-box(ox1-.02,25.6*q,H-.25,ox1+1.75,30.1*q,H-.05,'walnutd'); box(ox1+1.75,25.6*q,H-.25,ox1+1.756,30.1*q,H-.05,'goldp'); box(ox1+.1,25.7*q,H-.262,ox1+1.7,30.0*q,H-.25,'walnut')
-for i in range(3): downlight(ox1+.35+.5*i,27.85*q,H-.262,22,day=.25)
-for y in(25.45,30.3): sconce('y',ox1+.02,1,y*q,2.0,8.,day=.3)
-for y in(24.55,31.2): potpalm(ox1+.45,y*q,GZ,.60,.27,'gold',.85)
-# garden court with a wall around it
-X0_,X1_,Y0_,Y1_=-5.2,17.4,-5.4,17.2
-box(-80,-80,GZ-.3,90,90,GZ-.06,'sandg'); box(X0_,Y0_,GZ-.05,X1_,Y1_,GZ,'pavet')
-WH=2.35
-def cwall(ax,c,a,b,d):
-    wb(ax,c,c+d*.25,a,b,GZ-.1,WH,'sandl'); wb(ax,c-d*.03,c+d*.28,a,b,WH,WH+.06,'sandw'); n=int((b-a)/.62); s=(b-a)/n
-    for i in range(n):
-        x=a+s*(i+.5)
-        for w_,h0,h_ in((.20,0,.10),(.13,.10,.20),(.06,.20,.30)): wb(ax,c+d*.06,c+d*.19,x-w_,x+w_,WH+.06+h0,WH+.06+h_,'sandw')
-    n=max(1,int((b-a)/2.9)); s=(b-a)/n
-    for i in range(n):
-        x=a+s*(i+.5); lattice(ax,c-d*.004,x-.62,x+.62,.45,1.95,1.0,'jaliw',2,.012,-d,'walnutd',.045,'niche')
-        if i: light('SPOT',(x-s/2,c-d*.35,GZ+.1) if ax=='x' else (c-d*.35,x-s/2,GZ+.1),14.,.05,rot=(math.pi,0,0),spot=70,day=0.0)
-cwall('x',Y0_,X0_,X1_,-1); cwall('x',Y1_,X0_,X1_,1); cwall('y',X0_,Y0_,Y1_,-1)
-gy0,gy1=6.3,10.7; cwall('y',X1_,Y0_,gy0,1); cwall('y',X1_,gy1,Y1_,1)
-for y in(gy0,gy1): box(X1_-.12,y-.22,GZ,X1_+.42,y+.22,2.95,'travert'); box(X1_-.16,y-.26,2.95,X1_+.46,y+.26,3.02,'goldp'); light('POINT',(X1_-.4,y,2.6),14.,.08,day=.0)
-lattice('y',X1_+.12,gy0+.24,(gy0+gy1)/2-.02,GZ+.08,2.6,.5,'jaliw',2,.02,1,'walnutd',.06,'walnutd'); lattice('y',X1_+.12,(gy0+gy1)/2+.02,gy1-.24,GZ+.08,2.6,.5,'jaliw',2,.02,1,'walnutd',.06,'walnutd')
-# planting: beds along the walls, palms, a long reflecting pool towards the gate
-st=random.getstate()
-hedge(X0_+.1,X1_-.1,Y1_-.1,Y1_-.75,GZ,.60,.35,('p_magenta','p_white'),m='travert',fl=8,dens=.55); hedge(X0_+.1,X1_-.1,Y0_+.75,Y0_+.1,GZ,.60,.35,('p_white','p_magenta'),m='travert',fl=8,dens=.55); hedge(X0_+.1,X0_+.75,Y1_-.9,Y0_+.9,GZ,.60,.35,('p_white','p_magenta'),m='travert',fl=8,dens=.5)
-hedge(ox1+2.6,ox1+3.15,5.0,-3.5,GZ,.55,.35,('p_white','p_magenta'),m='travert',fl=8,dens=.6)
-random.setstate(st)
-PP=[(X0_+1.3,14.6,0),(X0_+1.5,10.2,1),(X0_+1.3,6.0,2),(X0_+1.6,1.6,0),(X0_+1.4,-3.2,1),(1.2,Y0_+1.5,2),(5.4,Y0_+1.4,0),(9.6,Y0_+1.6,1),(13.6,Y0_+1.6,2),(1.0,Y1_-1.6,1),(4.6,Y1_-1.4,2),(8.2,Y1_-1.6,0),(12.4,Y1_-1.6,1),(16.0,15.6,2),(15.9,12.2,0),(15.9,4.9,1),(16.0,.6,2),(16.0,-3.4,0),(13.0,12.6,1),(13.6,-.6,0)]
-for x,y,k in PP:
-    palm(x,y,GZ,k,random.uniform(.88,1.05)); lathe((x,y,GZ),[(.62,0),(.62,.16),(.54,.16),(.54,.10),(0,.10)],'travert',40); light('SPOT',(x+.35,y-.35,GZ+.2),42.,.05,rot=(math.pi-.12,.0,0),spot=55,day=0.0)
-for i in range(3): x=X0_+2.6+.0; 
-# neighbours and street
-R_=random.Random(5); simple('b1',(.66,.55,.41),.85,nz=.4); simple('b2',(.74,.66,.54),.85,nz=.4); simple('b3',(.58,.45,.31),.85,nz=.4); simple('b4',(.70,.63,.54),.85,nz=.4)
-def villa(x,y,w,d,fl,m):
-    h=fl*3.6+.5; box(x-w/2,y-d/2,GZ,x+w/2,y+d/2,h,m); 
+R_=random.Random(8); simple('cityt',(.46,.365,.255),.85,nz=.4); simple('b1',(.36,.275,.18),.85,nz=.4); simple('b2',(.47,.385,.28),.85,nz=.4); simple('b3',(.30,.215,.135),.85,nz=.4); simple('b4',(.42,.36,.285),.85,nz=.4); simple('roadg',(.30,.225,.145),.95,nz=.8,bs=30,bst=.4); simple('towerg',(.10,.15,.18),.08,.6)
+box(-420,-420,GZ-.4,430,430,GZ-.06,'roadg')
+def bld(x,y,w,d,fl,m,near):
+    h=GZ+fl*3.5+.6; box(x-w/2,y-d/2,GZ,x+w/2,y+d/2,h,m)
     for (ax,c,a,b,s) in(('x',y-d/2,x-w/2,x+w/2,-1),('x',y+d/2,x-w/2,x+w/2,1),('y',x-w/2,y-d/2,y+d/2,-1),('y',x+w/2,y-d/2,y+d/2,1)):
-        wb(ax,c-.05,c+s*.10,a-.1,b+.1,h-.05,h+.10,'sandl'); n=int((b-a)/.8); t=(b-a)/n
-        for i in range(n): u=a+t*(i+.5); [wb(ax,c-s*.25,c+s*.02,u-ww,u+ww,h+.1+h0,h+.1+hh,'sandl') for ww,h0,hh in((.30,0,.18),(.16,.18,.36))]
-        n=max(2,int((b-a)/2.6)); t=(b-a)/n
-        for k in range(fl):
+        wb(ax,c-s*.22,c+s*.12,a-.1,b+.1,h-.05,h+.55,'cityt')
+        if near:
+            n=int((b-a)/.9); t=(b-a)/n
             for i in range(n):
-                u=a+t*(i+.5); z=.9+3.6*k; ww=R_.choice((.45,.6,.8)); wb(ax,c,c+s*.04,u-ww,u+ww,z,z+1.75,'farwin' if R_.random()<.45 else 'black'); 
-                for rr in((u-ww-.1,u-ww,z-.1,z+1.85),(u+ww,u+ww+.1,z-.1,z+1.85),(u-ww,u+ww,z+1.75,z+1.85),(u-ww,u+ww,z-.1,z)): wb(ax,c,c+s*.12,*rr,'walnutd' if (i+k)%2 else 'sandl')
-for i in range(-3,5):
-    for (x,y) in((17*i+4,31),(17*i+9,-20),(17*i+2,53),(17*i+6,-42)): villa(x+R_.uniform(-2,2),y+R_.uniform(-1.5,1.5),R_.uniform(10,13),R_.uniform(10,13),R_.choice((1,2,2,2) if abs(y)<35 else (2,2,3)),R_.choice(('b1','b2','b3','b4')))
-for y in(-3,14): villa(-19+R_.uniform(-1,1),y,12,12,2,R_.choice(('b1','b2'))); villa(-38,y+4,12,12,2,'b4'); villa(36,y-1,13,12.5,2,R_.choice(('b2','b4'))); villa(54,y+3,13,12,2,'b1')
-box(19.6,-80,GZ-.06,26.6,90,GZ-.03,'asph'); 
-for i in range(-13,15): box(23.0,i*6,GZ-.03,23.12,i*6+3,GZ-.026,'white')
-for y in range(-60,80,9): palm(18.7,y+R_.uniform(-1,1),GZ,R_.randint(0,2),R_.uniform(.95,1.15)); palm(27.6,y+3+R_.uniform(-1,1),GZ,R_.randint(0,2),R_.uniform(.95,1.15))
-for i in range(60):
-    x,y=R_.uniform(-50,60),R_.uniform(-55,65)
-    if X0_-1.5<x<28.5 and Y0_-1.5<y<Y1_+1.5 or 19<x<27: continue
-    palm(x,y,GZ,R_.randint(0,2),R_.uniform(.9,1.3))
+                u=a+t*(i+.5)
+                for ww,h0,hh in((.30,.55,.75),(.15,.75,.95)): wb(ax,c-s*.2,c+s*.02,u-ww,u+ww,h+h0,h+hh,'cityt')
+        if (s*(6-(y if ax=='x' else x)))<0 and not near: continue   # faces turned away from the flat
+        n=max(2,int((b-a)/2.8)); t=(b-a)/n; st=R_.choice((0,1,2))
+        for k in range(fl):
+            z=GZ+1.0+3.5*k
+            if near: wb(ax,c,c+s*.10,a,b,z-1.0+3.38,z-1.0+3.5,'cityt')
+            for i in range(n):
+                u=a+t*(i+.5); ww=(.5,.7,.9)[st]; wb(ax,c,c+s*.04,u-ww,u+ww,z,z+1.8,'farwin' if R_.random()<.45 else 'black')
+                if near:
+                    for rr in((u-ww-.1,u-ww,z-.1,z+1.9),(u+ww,u+ww+.1,z-.1,z+1.9),(u-ww,u+ww,z+1.8,z+1.9),(u-ww,u+ww,z-.1,z)): wb(ax,c,c+s*.14,*rr,'walnutd' if st==1 else 'cityt')
+                    if st==2 and i%2==0: wb(ax,c,c+s*1.1,u-ww-.3,u+ww+.3,z-1.0,z-.85,'cityt'); wb(ax,c+s*1.04,c+s*1.1,u-ww-.3,u+ww+.3,z-.85,z+.05,'glassf')
+    for k in range(R_.randint(1,3)): u,v=x+R_.uniform(-.3,.3)*w,y+R_.uniform(-.3,.3)*d; cyl((u,v,h+.1),.8,1.5,'b2',18) if R_.random()<.5 else box(u-1.3,v-1.1,h,u+1.3,v+1.1,h+2.4,m)
+# street grid, 24 m blocks; the flat's own block is around (6,6)
+for i in range(-7,8):
+    for j in range(-7,8):
+        cx,cy=6+27*i,6+27*j
+        if i==0 and j==0: continue
+        if (i,j)==(-1,2): continue   # the mosque
+        dd=max(abs(i),abs(j)); near=dd<=2; f=R_.choice((2,3,3,4) if dd<=1 else (3,4,4,5,6) if dd<=3 else (4,5,6,7,9)); bld(cx+R_.uniform(-1,1),cy+R_.uniform(-1,1),R_.uniform(15,18),R_.uniform(15,18),f,R_.choice(('b1','b2','b3','b4')),near)
+for k in range(-8,9):
+    c=6+27*k+13.5; box(c-3.6,-200,GZ-.06,c+3.6,215,GZ-.02,'asph'); box(-200,c-3.6,GZ-.055,215,c+3.6,GZ-.019,'asph')
+    for t in range(-30,32): box(c-.07,t*6,GZ-.018,c+.07,t*6+3,GZ-.015,'white'); box(t*6,c-.07,GZ-.017,t*6+3,c+.07,GZ-.014,'white')
+for (x,y,w,h) in((-70,150,17,74),(-38,190,20,96),(24,172,16,62),(70,150,22,84),(170,60,20,70),(190,-10,18,90),(-170,40,20,66),(-150,-90,22,80),(60,-170,20,72),(-40,-180,18,60)):
+    box(x-w/2,y-w/2,GZ,x+w/2,y+w/2,GZ+h,'towerg'); 
+    for z in range(4,int(h),4): box(x-w/2-.15,y-w/2-.15,GZ+z,x+w/2+.15,y+w/2+.15,GZ+z+.35,'cityt')
+    box(x-w/4,y-w/4,GZ+h,x+w/4,y+w/4,GZ+h+6,'cityt')
+# neighbourhood mosque: dome and slim minaret
+mx,my=6-27,6+54; box(mx-8,my-8,GZ,mx+8,my+8,GZ+8,'b2'); lathe((mx,my,GZ+8),[(5.2,0),(5.2,1.2),(5.5,1.4)]+[(5.5*math.cos(t*math.pi/28),1.4+5.8*math.sin(t*math.pi/28)) for t in range(1,15)],'b4',48); tube([(mx,my,GZ+15),(mx,my,GZ+17)],.10,'goldp',8)
+for (ax,c,s) in(('x',my-8,-1),('y',mx+8,1)):
+    for i in range(5): u=(mx if ax=='x' else my)-6+3*i; wb(ax,c,c+s*.06,u-.6,u+.6,GZ+1.5,GZ+5.6,'farwin'); wb(ax,c,c+s*.2,u-.8,u-.6,GZ+1.3,GZ+5.9,'cityt'); wb(ax,c,c+s*.2,u+.6,u+.8,GZ+1.3,GZ+5.9,'cityt')
+nx,ny=mx+10.5,my-7; lathe((nx,ny,GZ),[(1.5,0),(1.4,12),(1.9,12.4),(1.9,13.4),(1.1,13.5),(1.0,20),(1.4,20.3),(1.4,21.2),(.8,21.3),(.7,24.5),(.0,27.5)],'b2',28); tube([(nx,ny,GZ+27.3),(nx,ny,GZ+29)],.07,'goldp',8)
+for z in(12.9,20.75): lathe((nx,ny,GZ+z),[(1.92 if z<15 else 1.42,-.35),(1.92 if z<15 else 1.42,.35)],'farwin',28)
+for i in range(-6,7):   # palms and warm street lights along the nearest streets
+    for (x,y) in((6-13.5+4.6,6+8*i),(6+13.5-4.6,6+8*i+3),(6+8*i,6-13.5+4.6),(6+8*i+3,6+13.5-4.6),(6-13.5-4.6,6+8*i+4),(6+8*i+4,6+13.5+4.6),(6+13.5+4.6,6+8*i),(6+8*i,6-13.5-4.6)): palm(x+R_.uniform(-.6,.6),y+R_.uniform(-.6,.6),GZ,R_.randint(0,2),R_.uniform(1.1,1.5))
+    if i%2==0:
+        for (x,y) in((6-13.5+3.9,6+8*i+4),(6+8*i+4,6+13.5-3.9),(6+13.5-3.9,6+8*i+4)): tube([(x,y,GZ),(x,y,GZ+6)],.06,'black',8); box(x-.3,y-.12,GZ+6,x+.3,y+.12,GZ+6.08,'bulb'); light('POINT',(x,y,GZ+5.7),160.,.15,day=0.)

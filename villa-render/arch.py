@@ -58,7 +58,7 @@ def line(ax,c,d,a,b,z0,z1,style,skirt='white',sk=.12):
                     for (u,v) in ((.26,.95),(1.07,e-s-.42)):
                         x0,x1,y0,y1=p+w*i+.1,p+w*(i+1)-.1,s+u,s+v
                         for ww,dd,o in((.034,.022,0),(.014,.030,.008)):
-                            for r in((x0+o,x1-o,y0+o,y0+o+ww),(x0+o,x1-o,y1-o-ww,y1-o),(x0+o,x0+o+ww,y0+o,y1-o),(x1-o-ww,x1-o,y0+o,y1-o)): wb(ax,c+d*.006,c+d*dd,r[0],r[1],r[2],r[3],'white' if m=='plaster' else m)
+                            for r in((x0+o,x1-o,y0+o,y0+o+ww),(x0+o,x1-o,y1-o-ww,y1-o),(x0+o,x0+o+ww,y0+o+ww,y1-o-ww),(x1-o-ww,x1-o,y0+o+ww,y1-o-ww)): wb(ax,c+d*.006,c+d*dd,r[0],r[1],r[2],r[3],'white' if m=='plaster' else m)
     if skirt:
         for p,q,s,e in R:
             if s<z0+.05: wb(ax,c,c+d*(.040 if k=='flute' else .028),p,q,z0,z0+sk,skirt); wb(ax,c,c+d*(.041 if k=='flute' else .029),p,q,z0+sk,z0+sk+.008,'goldp')
