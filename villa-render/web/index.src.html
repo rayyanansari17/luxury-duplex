@@ -74,7 +74,7 @@ const blank=new T.DataTexture(new Uint8Array([16,23,22,255]),1,1);blank.needsUpd
 const G={},TX={},order=[];let night=false;
 async function get(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw Error(u+' '+r.status);return await r.blob()}finally{clearTimeout(t)}}
 async function decode(b){try{return await createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})}catch(e){try{return await createImageBitmap(b)}catch(e2){return await new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(b);i.onload=()=>ok(i);i.onerror=()=>no(Error('decode'));i.src=u})}}}
-async function bmp(u,n=4){for(let i=0;;i++){try{return await decode(await get(u+'?v=1'+(i?'&r='+i:''),u[0]==='p'?60000:20000))}catch(e){if(i>=n)throw e;await new Promise(r=>setTimeout(r,700*(i+1)))}}}
+async function bmp(u,n=4){for(let i=0;;i++){try{return await decode(await get(u+'?v=2'+(i?'&r='+i:''),u[0]==='p'?60000:20000))}catch(e){if(i>=n)throw e;await new Promise(r=>setTimeout(r,700*(i+1)))}}}
 cv.addEventListener('webglcontextlost',()=>setTimeout(()=>location.reload(),400));
 function geo(k){return G[k]||(G[k]=(async()=>{try{return await geo_(k)}catch(e){delete G[k];throw e}})())}
 function geo_(k){return ((async()=>{const b=await bmp(`z/${k}.png`),w=b.width,h=b.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const d=x.getImageData(0,0,w,h).data;
