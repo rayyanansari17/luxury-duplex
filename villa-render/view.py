@@ -39,7 +39,7 @@ C=dict(
  master=c(24.1,10.9,32,1,16,ev=1.0,evn=.6), master2=c(35.3,10.0,26,1.5,16,ev=1.0,evn=.6),
  bath=c(3.2,26.4,4.6,33,14,ev=1.05,evn=.75), bathb=c(16.9,7.4,14.4,.5,15,ev=1.05,evn=.75), powder=c(25.4,33.1,22.8,37,14,ev=1.05,evn=.75), dress=c(20.4,7.6,20.9,.5,15,ev=1.2,evn=1.),
  balcony=c(7.2,34.4,1.0,37.0,15,ev=.4), landing=c(39.6,27.4,28.4,28.6,16,ev=.8,evn=.6), stairs=c(28.6,26.3,28.3,37,17,tz=2.2,ev=.7,evn=.7),
- passage=c(39.5,37.4,33,27,15,ev=.5,evn=.6), stairs2=c(38.9,36.9,33,36.6,16,tz=.6,flat=0,ev=.7,evn=.7), lobby=c(23.6,16.6,15,10.5,16,ev=1.0,evn=.6), lobby2=c(16.5,8.9,17.5,17.0,16,ev=1.0,evn=.6), livingw=c(14,28,14,38,20,ev=1.0,evn=.6), balc=c(6.8,34.4,2.5,38,15,ev=.2,evn=.6), city=dict(p=(4,11.0,1.7),t=(4,40,-3),mm=22,flat=0,ev=-.3,evn=.8),
+ passage=c(39.5,37.4,33,27,15,ev=.5,evn=.6), stairs2=c(38.9,36.9,33,36.6,16,tz=.6,flat=0,ev=.7,evn=.7), lobby=c(24.4,16.9,16,10.8,16,ev=1.0,evn=.6), lobby2=c(16.5,8.9,17.5,17.0,16,ev=1.0,evn=.6), livingw=c(14,28,14,38,20,ev=1.0,evn=.6), balc=c(6.8,34.4,2.5,38,15,ev=.2,evn=.6), city=dict(p=(4,11.0,1.7),t=(4,40,-3),mm=22,flat=0,ev=-.3,evn=.8),
 )
 if __name__=='__main__':
     W,H,spp,md=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]; load(); T_=os.environ.get('OUT','/home/claude/villa/t'); os.makedirs(T_,exist_ok=True)

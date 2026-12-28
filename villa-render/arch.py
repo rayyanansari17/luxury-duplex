@@ -116,7 +116,9 @@ def leaf(hx,hy,z,w,h,ax,d,sw,opened,m='walnut',grand=False,plain=False):
     else:
         for sg in(-1,1): x=w-.07; tube([(x,sg*t,1.02),(x,sg*(t+.045),1.02),(x-.12,sg*(t+.045),1.02)],.009,'steel',10)
     GRP.pop(); base={('x',1):0,('x',-1):180,('y',1):90,('y',-1):-90}[(ax,d)]; LEAF.append((g,(hx,hy,z),base,sw,opened))
-def frame(ax,c,a,b,z,h,m="walnut",t=.10,w=.075,gold=True,sill=False):
+FT=[.10]
+def frame(ax,c,a,b,z,h,m="walnut",t=None,w=.075,gold=True,sill=False):
+    t=t or FT[0]
     for d in(-1,1):
         f0,f1=c+d*(t-.03),c+d*(t+.018)
         for r in((a-w,a,z,z+h+w),(b,b+w,z,z+h+w),(a,b,z+h,z+h+w)): wb(ax,f0,f1,r[0],r[1],r[2],r[3],m,'z' if r[1]-r[0]<.3 else ('x' if ax=='x' else 'y'))
