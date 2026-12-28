@@ -73,7 +73,7 @@ def room(x0,x1,y0,y1,z,h,N='paint',S='paint',E='paint',W='paint',floor='calacatt
         q=t-drop; bx,by=min(band,(x1-x0)*.22),min(band,(y0-y1)*.22)
         for r in((x0,y0-by,x1,y0),(x0,y1,x1,y1+by),(x0,y1+by,x0+bx,y0-by),(x1-bx,y1+by,x1,y0-by)): box(r[0],r[1],q,r[2],r[3],q+.06,'ceil')
         ix0,ix1,iy0,iy1=x0+bx,x1-bx,y0-by,y1+by
-        for r in((ix0-.03,iy0,ix1+.03,iy0+.02),(ix0-.03,iy1-.02,ix1+.03,iy1),(ix0-.02,iy1,ix0,iy0),(ix1,iy1,ix1+.02,iy0)): box(r[0],r[1],q,r[2],r[3],q+.10,'ceil'); 
+        for r in((ix0-.03,iy0,ix1+.03,iy0+.02),(ix0-.03,iy1-.02,ix1+.03,iy1),(ix0-.02,iy1,ix0,iy0),(ix1,iy1,ix1+.02,iy0)): box(r[0],r[1],q+.06,r[2],r[3],q+.10,'ceil'); 
         for r in((ix0,iy0-.012,ix1,iy0),(ix0,iy1,ix1,iy1+.012),(ix0,iy1,ix0+.012,iy0),(ix1-.012,iy1,ix1,iy0)): box(r[0],r[1],q-.004,r[2],r[3],q+.02,'goldp')
         if led:
             for r in((ix0,iy0+.06,ix1,iy0+.09),(ix0,iy1-.09,ix1,iy1-.06),(ix0-.09,iy1,ix0-.06,iy0),(ix1+.06,iy1,ix1+.09,iy0)): box(r[0],r[1],q+.075,r[2],r[3],q+.085,'led')

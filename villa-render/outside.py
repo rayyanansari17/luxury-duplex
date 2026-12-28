@@ -26,7 +26,8 @@ box(ox1-.02,25.9*q,GZ,ox1+1.7,29.8*q,-.001,'pavet'); box(ox1+1.7,25.9*q,GZ,ox1+2
 for y in(26*q,29.69*q): wb('y',ox1-.02,ox1+.10,y-.09,y+.09,0,H-.02,'nero'); wb('y',ox1+.10,ox1+.106,y-.095,y-.085,0,H-.02,'goldp')
 box(ox1-.02,25.6*q,H-.25,ox1+1.75,30.1*q,H-.05,'walnutd'); box(ox1+1.75,25.6*q,H-.25,ox1+1.756,30.1*q,H-.05,'goldp'); box(ox1+.1,25.7*q,H-.262,ox1+1.7,30.0*q,H-.25,'walnut')
 for i in range(3): downlight(ox1+.35+.5*i,27.85*q,H-.262,22,day=.25)
-for y in(25.45,30.3): sconce('y',ox1+.02,1,y*q,2.0,8.,day=.3); potpalm(ox1+.55,y*q,0-.0 if 0 else GZ,.60,.27,'gold',1.15)
+for y in(25.45,30.3): sconce('y',ox1+.02,1,y*q,2.0,8.,day=.3)
+for y in(24.55,31.2): potpalm(ox1+.45,y*q,GZ,.60,.27,'gold',.85)
 # garden court with a wall around it
 X0_,X1_,Y0_,Y1_=-5.2,17.4,-5.4,17.2
 box(-80,-80,GZ-.3,90,90,GZ-.06,'sandg'); box(X0_,Y0_,GZ-.05,X1_,Y1_,GZ,'pavet')
