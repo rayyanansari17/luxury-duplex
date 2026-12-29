@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101716">
-<title>The Saudi Residence Walkthrough</title>
-<meta name="description" content="Walk through a modern luxury flat in Saudi Arabia, room by room.">
-<meta property="og:title" content="The Saudi Residence Walkthrough"><meta property="og:description" content="Walk through a modern luxury flat in Saudi Arabia, room by room."><meta property="og:image" content="https://saudi-residence.vercel.app/share.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101716'/%3E%3Cpath d='M7 25V11h9v14M16 25V6h9v19' fill='none' stroke='%23d9b06a' stroke-width='2.2'/%3E%3C/svg%3E">
+<title>The Residence Walkthrough</title>
+<meta name="description" content="Walk through a modern flat in Italian marble and walnut, room by room.">
+<meta property="og:title" content="The Residence Walkthrough"><meta property="og:description" content="Walk through a modern flat in Italian marble and walnut, room by room."><meta property="og:image" content="https://saudi-residence.vercel.app/share.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315130f'/%3E%3Cpath d='M7 25V11h9v14M16 25V6h9v19' fill='none' stroke='%23d9b06a' stroke-width='2.2'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Marcellus;src:url(a/marcellus.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Hanken Grotesk";src:url(a/hanken-500.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{--ink:#101716;--ivory:#f1ece2;--mute:#b9b3a6;--brass:#d9b06a;--glass:rgba(16,23,22,.62);--line:rgba(241,236,226,.14);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+:root{--ink:#15130f;--ivory:#f1ece2;--mute:#b9b3a6;--brass:#d8b27c;--glass:rgba(21,19,15,.62);--line:rgba(241,236,226,.14);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ivory);font:500 15px/1.45 "Hanken Grotesk",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas.drag{cursor:grabbing}
@@ -28,19 +28,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button
 #joy{position:absolute;left:18px;bottom:calc(88px + var(--sb));width:118px;height:118px;border-radius:50%;touch-action:none}
 #joy::before{content:"";position:absolute;inset:0;background:conic-gradient(from 45deg,transparent 0 100%)}#joy svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--ivory);stroke-width:1.8;opacity:.6;stroke-linecap:round;stroke-linejoin:round}
 #knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--ivory);transition:transform .15s}#joy.on #knob{transition:none}
-#rooms{position:absolute;left:0;right:0;bottom:0;padding:12px 14px calc(14px + var(--sb));display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(transparent,rgba(9,13,12,.72) 60%)}#rooms::-webkit-scrollbar{display:none}
+#rooms{position:absolute;left:0;right:0;bottom:0;padding:12px 14px calc(14px + var(--sb));display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(transparent,rgba(14,12,10,.72) 60%)}#rooms::-webkit-scrollbar{display:none}
 #rooms button{flex:none;height:44px;padding:0 16px;border-radius:22px;font-size:14.5px;white-space:nowrap}#rooms button[aria-current=true]{background:var(--ivory);color:var(--ink);border-color:transparent}
-#intro{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 26px calc(40px + var(--sb));background:linear-gradient(rgba(10,15,14,.34),rgba(10,15,14,.05) 34%,rgba(10,15,14,.86) 86%);transition:opacity .8s}#intro.off{opacity:0;pointer-events:none}
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 26px calc(40px + var(--sb));background:linear-gradient(rgba(14,12,10,.34),rgba(14,12,10,.05) 34%,rgba(14,12,10,.86) 86%);transition:opacity .8s}#intro.off{opacity:0;pointer-events:none}
 #intro .lg{position:absolute;left:26px;top:calc(26px + var(--st));width:70px}
 #intro h1{font:400 clamp(44px,11vw,92px)/1 Marcellus,Georgia,serif;text-wrap:balance}#intro p{max-width:34em;margin:14px 0 24px;color:#e2dccf;font-size:16px}
 #intro .bt{display:flex;gap:12px;flex-wrap:wrap}#intro .bt button{height:54px;padding:0 28px;border-radius:27px;font-size:16.5px}#go{background:var(--brass);color:var(--ink)}#go[disabled]{opacity:.65}
 #tip{position:absolute;left:50%;bottom:calc(224px + var(--sb));transform:translateX(-50%);width:max-content;max-width:82vw;text-align:center;padding:12px 18px;border-radius:14px;font-size:14.5px;transition:opacity .5s;pointer-events:none!important}#tip.off{opacity:0}
-#fade{position:fixed;inset:0;background:#0a0f0e;opacity:0;pointer-events:none;transition:opacity .22s}#fade.on{opacity:1}
+#fade{position:fixed;inset:0;background:#0e0c0a;opacity:0;pointer-events:none;transition:opacity .22s}#fade.on{opacity:1}
 #ld{position:absolute;left:18px;top:calc(78px + var(--st));font-size:13px;color:var(--ivory);text-shadow:0 1px 8px #000;opacity:0;transition:opacity .3s}#ld.on{opacity:.9}
 @media (min-width:800px){#map{width:210px}#where b{font-size:34px}#intro{padding-left:64px;padding-bottom:64px}#intro .lg{left:64px;width:92px}#side{bottom:92px}}
 @media (max-height:480px){#map{width:110px}#joy{width:96px;height:96px;bottom:70px}#side{flex-direction:row;bottom:70px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
-#hud::before{content:'';position:fixed;left:0;top:0;width:min(560px,100vw);height:190px;pointer-events:none;background:radial-gradient(120% 100% at 0 0,rgba(8,14,13,.62),rgba(8,14,13,.28) 45%,transparent 72%)}#where{z-index:1;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+#hud::before{content:'';position:fixed;left:0;top:0;width:min(560px,100vw);height:190px;pointer-events:none;background:radial-gradient(120% 100% at 0 0,rgba(14,12,10,.62),rgba(14,12,10,.28) 45%,transparent 72%)}#where{z-index:1;text-shadow:0 1px 10px rgba(0,0,0,.45)}
 #spot{position:fixed;left:0;top:0;width:54px;height:54px;margin:-27px;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none;box-shadow:0 0 14px rgba(0,0,0,.4)}#spot.on{animation:sp .7s ease-out}@keyframes sp{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.15)}}
 </style>
 </head>
@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button
   <div id="tip" class="g">Drag to look around. Use the stick to walk, or tap the floor to go there.</div>
   <div id="rooms"></div>
 </div>
-<div id="intro"><h1>The Saudi Residence</h1><p>A 4 BHK flat with a mirrored hall and a majlis-style living room. Walk anywhere you like, just as it is on the plan.</p><div class="bt"><button id="go" disabled>Opening the door</button><button id="go2" class="g" hidden>Take the tour</button></div></div>
+<div id="intro"><h1>The Residence</h1><p>A modern 4 BHK flat in Italian marble, walnut and soft light. Walk anywhere you like, just as it is on the plan.</p><div class="bt"><button id="go" disabled>Opening the door</button><button id="go2" class="g" hidden>Take the tour</button></div></div>
 <div id="spot"></div><div id="fade"></div>
 <script>window.addEventListener('error',function(e){window.__e=1});setTimeout(function(){if(!window.__w){var g=document.getElementById('go');if(g.hidden)return;g.disabled=false;g.textContent='Try again';g.onclick=function(){location.reload()};document.querySelector('#intro p').textContent='The walkthrough could not start. Please check your internet, or open this link in Chrome or Safari.'}},20000)</script>
 <script type="module">

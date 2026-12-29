@@ -1,4 +1,17 @@
 import sys; from mod import *
+import os as _os
+DEP=_os.environ.get('DEPTH')
+if DEP:   # simplified stand-ins, only for the distance maps
+    _line=line
+    def line(ax,c,d,a,b,z0,z1,m,*k,**kw):
+        if m.startswith('flute:'):
+            for p,q_,s,e in rects(ax,c,min(a,b),max(a,b),z0,z1): wb(ax,c,c+d*.034,p,q_,s,e,'walnut','z')
+        else: _line(ax,c,d,a,b,z0,z1,m,*k,**kw)
+    def halo(x,y,top,rings,*k,**kw):   # rings slightly fattened, so their edges fall on the plain background
+        for (R,z,tx,ty,dx,dy) in rings: lathe((0,0,0),[(R+.052*math.cos(a*math.pi/8),.024+.064*math.sin(a*math.pi/8)) for a in range(17)],'white',120,M=Tm(x+dx,y+dy,z,0,1.,tx,ty))
+    def globes(x,y,top,items,*k,**kw):
+        for (dx,dy,z,r) in items: sph(x+dx,y+dy,z+.01,r+.045,'white')
+
 q=.3048; f_=lambda *a:[round(v*q,4) for v in a]
 GRP[0]='arch'; T2=6.5   # stairwell height
 def W(ax,c,a,b,t=.25,z1=H+.02,z0=0,m='ivoryw'): wall(ax,c*q,a*q,b*q,z0,z1,t*q,m)
@@ -244,4 +257,4 @@ for (g_,loc,base,sw,op_) in LEAF:
     for o in col(g_).objects: o.matrix_world=Matrix.Translation(loc)@Matrix.Rotation(math.radians(base+sw*op_),4,'Z'); o['leaf']=[*loc,base,sw,op_]
 print('lights',len(LIGHTS),'objects',len(D.objects))
 for e,st in EM: e.label=f'EM{st}'
-bpy.ops.wm.save_as_mainfile(filepath='/home/claude/villa/house.blend',compress=False); print('SAVED')
+bpy.ops.wm.save_as_mainfile(filepath=DEP or '/home/claude/villa/house.blend',compress=False); print('SAVED')

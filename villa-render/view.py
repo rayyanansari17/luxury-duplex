@@ -2,7 +2,7 @@ import bpy,sys,math,os,json,time,mathutils
 from mathutils import Vector,Matrix
 S=None
 def load():
-    global S; bpy.ops.wm.open_mainfile(filepath='/home/claude/villa/house.blend'); S=bpy.context.scene
+    global S; bpy.ops.wm.open_mainfile(filepath=__import__('os').environ.get('BLEND','/home/claude/villa/house.blend')); S=bpy.context.scene
     r=S.render; r.engine='CYCLES'; c=S.cycles; c.device='CPU'; c.use_adaptive_sampling=True; c.adaptive_threshold=.04; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_input_passes='RGB_ALBEDO_NORMAL'; c.denoising_prefilter='ACCURATE'
     c.max_bounces=9; c.diffuse_bounces=4; c.glossy_bounces=4; c.transmission_bounces=8; c.transparent_max_bounces=32; c.sample_clamp_indirect=3.; c.sample_clamp_direct=0; c.caustics_reflective=False; c.caustics_refractive=False; c.blur_glossy=.4; c.use_light_tree=True; r.use_persistent_data=True
     S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'
