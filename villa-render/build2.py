@@ -31,6 +31,6 @@ R=[('Landing and lift',"Lift 5'1\" × 4'7\"",(32.6,27.2),(344,-3),box((26.6,25.7
 rooms=[dict(name=n,size=s,at=at(*a),look=rad(*l),box=b) for n,s,a,l,b in R]
 T=lambda x,y,yw,p,r,pan=.8: dict(at=at(x,y),look=rad(yw,p),r=r,pan=pan)
 tour=[T(32.6,27.2,344,-3,'Landing and lift',1.3),T(33.2,22.9,222,-9,'Hall',.5),T(28,21.4,140,-9,'Hall',.9),T(22.5,15.6,236,-10,'Dining',.7),T(20.6,20.5,298,-10,'Kitchen',.7),T(26.2,9.7,150,-12,'Master bedroom',-.9),T(34.4,9.6,240,-10,'Master bedroom',.6),T(9.9,9.75,208,-12,'Bedroom 3',.8),T(9.6,15,306,-12,'Bedroom 2',.6),T(4.4,28.5,300,-12,'Large bathroom',.9),T(24.6,28.3,268,-5,'Passage',.5),T(16.2,27.5,336,-7,'Living room',.6),T(6.3,35.4,322,-7,'Balcony',.7)]
-D=dict(v=os.environ.get('V','14'),nodes=[dict(k=n,p=d['nodes'][n]['p']) for n in ok],grid=G,walk=bits('walk.png'),eye=bits('eye.png'),rooms=rooms,tour=tour,start=[*at(33.2,22.9),*rad(222,-8)],map=[-.5,12.2,13.2,12.7])
-h=open('web/flat.src.html').read().replace('/*DATA*/null',json.dumps(D,separators=(',',':'))); open(OUT+'/index.html','w').write(h); shutil.copy('web/plan.svg',OUT)
+D=dict(v=os.environ.get('V','15'),nodes=[dict(k=n,p=d['nodes'][n]['p']) for n in ok],grid=G,walk=bits('walk.png'),eye=bits('eye.png'),rooms=rooms,tour=tour,start=[*at(33.2,22.9),*rad(222,-8)],map=[-.5,12.2,13.2,12.7])
+h=open('web/flat.src.html').read().replace('/*DATA*/null',json.dumps(D,separators=(',',':'))); open(OUT+'/index.html','w').write(h); shutil.copy('web/plan.svg',OUT); shutil.copy('web/logo_w.svg',OUT)
 g=lambda p:glob.glob(p)[0]; shutil.copy(g('/tmp/vend/f/*marcellus*/files/marcellus-latin-400-normal.woff2'),OUT+'/a/marcellus.woff2'); shutil.copy(g('/tmp/vend/f/*hanken*/files/hanken-grotesk-latin-500-normal.woff2'),OUT+'/a/hanken-500.woff2'); print(len(ok),'viewpoints')
