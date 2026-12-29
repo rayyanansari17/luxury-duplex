@@ -163,6 +163,7 @@ def mvanity(x,y,rot,w=.95,mz=(1.02,2.08),top='calb',mw=None,front='walnut',tall=
     lathe((0,-.255,.815),[(0,.018),(.10,.018),(.150,.045),(.168,.105),(.180,.108),(.184,.100),(.178,.045),(.155,.0),(0,0)],'matw',64,M=M,sx=1.18,sy=.92); lathe((0,-.255,.815),[(0,.0195),(.018,.0195)],'brush',20,M=M)
     tube([(0,-.004,1.0),(0,-.17,1.0),(0,-.185,.985)],.011,'brush',14,M=M); box(-.12,-.012,.965,-.05,0,1.035,'brush',M=M); tube([(-.085,-.01,1.0),(-.085,-.05,1.0),(-.085,-.05,1.045)],.006,'brush',10,M=M); box(-.035,-.010,.965,.035,0,1.035,'brush',M=M)
     mw=mw or w-.02; h=mz[1]-mz[0]-.10; P=rrect(mw,h,.055); z0=mz[0]+.10; add('ledsoft',[(p*(1+.05/mw),-.006,z0+h/2+(z_-h/2)*(1+.05/h)) for p,z_ in P],[tuple(range(len(P)))],None,False,M); add('mirror',[(p,-.030,z0+z_) for p,z_ in P],[tuple(range(len(P)))],None,False,M); tube([(p,-.026,z0+z_) for p,z_ in P],.005,'gun',8,closed=True,M=M)
+    mirrorsign(M,mw/2-.105,-.0315,z0+.13,.17)
     p=M@Vector((0,-.34,2.15)); light('POINT',tuple(p),10.,.1,day=.6); v_=M@Vector((w/2-.10,-.13,.815))
     if w>.6: mvase(v_.x,v_.y,.815,.12,'matw',('p_white',),.055)
     u=M@Vector((-w/2+.08,-.12,.815)); cyl((u.x,u.y,.815),.028,.12,'v_cognac' if 0 else 'bronzeb',28); cyl((u.x,u.y,.935),.008,.04,'brush',12)
@@ -187,3 +188,35 @@ def towels(ax,c,d,a,z,cols=('v_stone','v_greige')):
     P=lambda u,o,zz:(u,c+d*o,zz) if ax=='x' else (c+d*o,u,zz); tube([P(a-.26,.07,z),P(a+.26,.07,z)],.008,'brush',10)
     for s_ in(-1,1): tube([P(a+s_*.24,0,z),P(a+s_*.24,.07,z)],.007,'brush',10)
     for i,m in enumerate(cols): u=a-.115+.23*i; rbox(P(u,.07,z-.27),(.20,.035,.58) if ax=='x' else (.035,.20,.58),.012,m)
+# ------------------------------------------------ Landmark Constructions branding
+import re as _re
+_LG={}
+def _logomesh(dep):
+    """the real logo artwork, cut as solid metal: 1 m tall, centred, facing +z of its own frame"""
+    if dep in _LG: return _LG[dep]
+    d_=_re.search(r' d="([^"]+)"',open('/home/claude/villa/web/logo_w.svg').read())[1]; cu=D.curves.new('lg','CURVE'); cu.dimensions='2D'; cu.fill_mode='BOTH'; cu.extrude=dep/2
+    for sub in d_.split('M')[1:]:
+        pts=[tuple(map(float,p.split(','))) for p in _re.split('[LZz ]+',sub) if ',' in p]
+        if len(pts)<3: continue
+        s=cu.splines.new('POLY'); s.points.add(len(pts)-1); s.use_cyclic_u=True
+        for p,(a,b) in zip(s.points,pts): p.co=((a-1268)/3094,(1547-b)/3094,0,1)
+    o=D.objects.new('lg',cu); bpy.context.scene.collection.objects.link(o); dg=bpy.context.evaluated_depsgraph_get(); me=D.meshes.new_from_object(o.evaluated_get(dg)); D.objects.remove(o); me.materials.clear(); _LG[dep]=me; return me
+def _sf(ax,c,d,u,z):   # frame on a wall: x = viewer's right, y = up, z = out of the wall
+    r=Vector((-d,0,0)) if ax=='x' else Vector((0,d,0)); n=Vector((0,d,0)) if ax=='x' else Vector((d,0,0)); p=Vector((u,c,z)) if ax=='x' else Vector((c,u,z)); return Matrix(((r.x,0,n.x,p.x),(r.y,0,n.y,p.y),(0,1,0,p.z),(0,0,0,1)))
+def _lgobj(M,h,dep,off,m):
+    k=(dep,m)
+    if k not in _LG: q_=_logomesh(dep).copy(); q_.materials.append(MAT[m]); _LG[k]=q_
+    o=D.objects.new('landmark',_LG[k]); o.matrix_world=M@Matrix.Translation((0,0,off))@Matrix.Diagonal((h,h,1,1)); bpy.context.scene.collection.objects.link(o)
+def sign(ax,c,d,u,z,h,m='brush',lit=False):
+    """raised metal logo on a wall, optionally glowing from behind"""
+    if __import__('os').environ.get('DEPTH'): return
+    M=_sf(ax,c,d,u,z)
+    if lit: _lgobj(M,h,.010,.027,m); _lgobj(M,h,.002,.018,'led')
+    else: _lgobj(M,h,.008,.006,m)
+def _pic(name,st=None):
+    s=N(name); t=s.img(f'/home/claude/villa/art/{name}.png',s.uv())
+    if st: e=s.n('ShaderNodeEmission'); s.l(t,e.inputs[0]); e.inputs[1].default_value=st; s.l(e.outputs[0],s.out.inputs[0])
+    else: s.pbr(t,.95,nrm=s.bump(s.noise(s.pos(),420,2).outputs[0],.6,.004))
+_pic('tv_logo',1.6); _pic('mat_logo')
+def tvsign(ax,c,d,u,z,w): M=_sf(ax,c+d*.068,d,u,z+w*.565/2); a,b=w/2-.010,w*.565/2-.010; add('tv_logo',[(-a,-b,0),(a,-b,0),(a,b,0),(-a,b,0)],[(0,1,2,3)],[((0,0),(1,0),(1,1),(0,1))],False,M)
+def mirrorsign(M,x,y,z,h): _lgobj(M@Matrix(((1,0,0,x),(0,0,-1,y),(0,1,0,z),(0,0,0,1))),h,.001,.0005,'matw')
