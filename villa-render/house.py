@@ -1,4 +1,4 @@
-import sys; from kit import *
+import sys; from mod import *
 q=.3048; f_=lambda *a:[round(v*q,4) for v in a]
 GRP[0]='arch'; T2=6.5   # stairwell height
 def W(ax,c,a,b,t=.25,z1=H+.02,z0=0,m='ivoryw'): wall(ax,c*q,a*q,b*q,z0,z1,t*q,m)
@@ -36,10 +36,6 @@ for ax,c,a,b,z0,z1,mu in WIN:
     s=1 if c>0 and c!=33.255 else -1
     if c!=33.255: wb(ax,c*q-s*.105,c*q-s*.145 if z0>1 else c*q-s*.16,a*q-.03,b*q+.03,z0-.03,z0,'cremaw')
 glazing('y',40.53*q,27.0*q,37.4*q,.12,2.9,1.5); op('y',40.53*q,27.0*q,37.4*q,.12,2.9); op('y',36.33*q,35.36*q,38.12*q,0,3.22); op('y',36.33*q,35.36*q,38.12*q,3.45,6.0)
-for ax,c,a,b in(('x',12.75,10.9,12.75),('x',12.79,23.6,25.4)):   # frosted light strips beside the bedroom doors
-    op(ax,c*q,a*q,b*q,2.45,2.80); P=[(a*q,c*q,2.45),(b*q,c*q,2.45),(b*q,c*q,2.80),(a*q,c*q,2.80)]; quad(P,'fluted',((0,0),(.6,0),(.6,.3),(0,.3)))
-    for d in(-1,1):
-        for r in((a*q-.02,b*q+.02,2.43,2.45),(a*q-.02,b*q+.02,2.80,2.82),(a*q-.02,a*q,2.45,2.80),(b*q,b*q+.02,2.45,2.80)): wb(ax,c*q,c*q+d*.098,*r,'goldp')
 # balcony slider: glass, half open
 a,b=33.95*q,37.6*q; c=7.83*q; op('y',c,a,b,0,2.55); frame('y',c,a,b,0,2.55,'bronze',w=.05); m_=(a+b)/2
 for (u,v,cc) in((m_,b-.03,c-.025),(m_-.04,b-.07,c+.03)):
@@ -48,190 +44,186 @@ for (u,v,cc) in((m_,b-.03,c-.025),(m_-.04,b-.07,c+.03)):
 box(c-.076,a,-.01,c+.076,b,.008,'nero')
 op('x',29.94*q,31.25*q,34.65*q,0,2.30)
 # floor in every doorway
-for r in((13.17,8.17,23.17,17.33),(22.8,13.08,23.6,17.33),(12.83,13.3,13.33,16.2),(12.83,8.6,13.33,11.6),(23.0,8.6,23.5,11.6),(3.8,25.5,6.6,26),(23.6,25.5,26.4,26),(32,25.5,35.5,26),(23.5,32.08,26.2,32.58),(19.7,17.17,22.8,17.67),(14,7.83,16.7,8.33),(19.2,7.83,21.9,8.33),(21.1,26,22.2,29.4),(26.41,26,26.91,29.1)): box(r[0]*q,r[1]*q,-.021,r[2]*q,r[3]*q,.0004,'crema')
+for r in((13.17,8.17,23.17,17.33),(22.8,13.08,23.6,17.33),(12.83,13.3,13.33,16.2),(12.83,8.6,13.33,11.6),(23.0,8.6,23.5,11.6),(3.8,25.5,6.6,26),(23.6,25.5,26.4,26),(32,25.5,35.5,26),(23.5,32.08,26.2,32.58),(19.7,17.17,22.8,17.67),(14,7.83,16.7,8.33),(19.2,7.83,21.9,8.33),(21.1,26,22.2,29.4),(26.41,26,26.91,29.1)): box(r[0]*q,r[1]*q,-.021,r[2]*q,r[3]*q,.0004,'calf')
 box(-.2,-.2,-.35,26.66*q,11.83,-.022,'conc'); box(26.66*q,-.2,-.35,11.17,29.7*q,-.022,'conc'); box(29.95*q,29.7*q,-.35,11.17,35.1*q,-.022,'conc'); 
 box(-.2,-.2,H,11.17,29.69*q,H+.30,'ceil'); box(-.2,29.69*q,H,26.66*q,11.83,H+.30,'ceil'); box(26.4*q,29.5*q,T2,11.17,11.83,T2+.2,'ceil') if 0 else None
 R=lambda x0,x1,y0,y1,**k: room(x0*q,x1*q,y0*q,y1*q,0,H,**k)
-CR=dict(floor='crema',skirt='cremaw',drop=.20,band=.40)
-P_='paint:ivoryw'
-# ================= hall =================
+# ================= modern Italian interior =================
+CR=dict(floor='calf',skirt=None,drop=.17,band=.42)
+FL=lambda ax,c,d,a,b,m='walnut',z1=H-.03: line(ax,c,d,a,b,0,z1,'flute:'+m,None)
+MB=lambda ax,c,d,a,b,m='calb',z1=H: line(ax,c,d,a,b,0,z1,'marble:'+m,None)
+def bigmirror(ax,c,d,a,b,z0,z1,n=1):
+    wb(ax,c+d*.001,c+d*.008,a-.045,b+.045,z0-.045,z1+.045,'ledsoft'); wb(ax,c+d*.008,c+d*.030,a,b,z0,z1,'mirror')
+    for r in((a-.012,a,z0-.012,z1+.012),(b,b+.012,z0-.012,z1+.012),(a,b,z0-.012,z0),(a,b,z1,z1+.012)): wb(ax,c,c+d*.036,*r,'gun')
+    for i in range(1,n): x=a+(b-a)*i/n; wb(ax,c+d*.028,c+d*.0312,x-.0025,x+.0025,z0,z1,'gun')
+# ---------- hall
 GRP[0]='hall'
-R(23.58,36,25.5,13.08,N='bois:ivoryw',S='marble:cremaw',E=P_,W=None,dl=20.,**CR)
-y0,y1=17.33*q,25.5*q; X=23.58*q
-line('y',X,1,y0,22.95*q,0,H,'marble:emperador',None); line('y',X,1,22.95*q,y1,0,H,P_,'cremaw')
-for a,b in((17.36,18.15),(21.95,22.9)): line('y',X+.0,1,a*q,b*q,0,H-.22,'flute:walnut',None)
-YT=20.05*q; tv('y',X+.02,1,YT,1.02,1.12); wb('y',X+.02,X+.36,18.2*q,21.9*q,.34,.56,'walnut','y'); wb('y',X+.02,X+.365,18.2*q,21.9*q,.56,.575,'cremaw'); wb('y',X+.05,X+.33,18.3*q,21.8*q,.327,.338,'led')
-for y in(18.9,20.05,21.2): wb('y',X+.36,X+.366,y*q-.002,y*q+.002,.35,.55,'goldp')
-dallah(X+.19,18.75*q,.575,.9,30); mabkhara(X+.19,21.35*q,.575,1.1); najdi('y',X+.022,1,18.25*q,21.85*q,2.62)
-vasefl(X+.19,20.95*q,.575,'goldp',.16,('p_white','p_blush'),.075)
-# L sofa on the south and east walls, console behind the east run
-S0=13.08*q; ES=35.15*q
-run(L(ES,S0+.05,180),ES-25.45*q,dep=.88,n=4,arml=False,armr=True,bh=.76)
-run(L(ES,S0+.93,90),1.32,dep=.88,n=2,arml=False,armr=True,bh=.76) if 0 else run(L(ES-.0,20.1*q,-90),20.1*q-S0-.93+.02,dep=.88,n=2,arml=True,armr=False,bh=.76)
-M=L(ES,S0+.05,180); cus(M,.42,-.34,'v_olive',rot=-30); cus(M,.75,-.36,'sadu',.40); cus(M,2.62,-.36,'v_olive',rot=14); cus(M,2.36,-.38,'v_burg',.38,rot=6); cus(M,1.6,-.38,'v_gold',.36)
-M=L(ES,20.1*q,-90); cus(M,.34,-.36,'v_olive',rot=-10); cus(M,.62,-.38,'sadu',.38)
-wb('y',ES+.02,36*q-.012,13.3*q,20.4*q,.0,.80,'walnut','z'); wb('y',ES+.005,36*q-.012,13.2*q,20.45*q,.80,.83,'cremaw'); vasefl((ES+36*q)/2,19.7*q,.83,'goldp',.24,('p_white','p_blush'),.11); lamp((ES+36*q)/2,13.9*q,.83,.5,'goldp',14.); dates((ES+36*q)/2,17.6*q,.83,.10); mabkhara((ES+36*q)/2,16.3*q,.83)
-rugt(29.6*q,17.75*q,2.75,2.15,'rug_hall'); drum(29.9*q,17.55*q,0,.42,.38,'calawall'); coffeeset(29.9*q,17.55*q,.38,.22,200); bouquet(29.9*q+.23,17.55*q+.20,.44,.085,('p_white','p_blush'),16)
-potpalm(35.2*q,21.0*q+.05,0,.40,.17,'gold',.72,'fern')
-# big arched mirrors over the sofa
-for i,(w,h) in enumerate(((.92,1.55),(1.10,1.85),(.92,1.55))): archmirror('x',S0+.024,1,30.3*q+(i-1)*1.13,.93,w,h)
-small_chandelier(29.8*q,18.9*q,H-.02,2.02,.62,3)
-# north wall between the two doors: lit star screens and a slim console with flowers
-Yn=25.5*q
-lattice('x',Yn-.008,27.35*q,30.95*q,1.02,2.62,.55,'jali',2,.014,-1,'walnut',.05,'niche'); console('x',Yn-.006,-1,29.15*q,1.25,0,'nero') if 0 else None
-wb('x',Yn-.01,Yn-.30,27.3*q,31.0*q,.78,.82,'nero'); wb('x',Yn-.01,Yn-.28,27.5*q,30.8*q,.74,.78,'walnut')
-for x in(27.7,30.6): wb('x',Yn-.03,Yn-.27,x*q-.012,x*q+.012,0,.74,'goldp')
-urn(29.15*q,Yn-.16,.82,.26,'goldp',('p_white','p_blush','p_peach'),.17); mabkhara(27.75*q,Yn-.15,.82,1.1); dallah(30.5*q,Yn-.15,.82,1.,200)
-dress('y',36*q-.13,21.75*q,24.6*q,.02,3.02,'drapeG',.30,side=-1)
-sconce('x',S0+.024,1,24.95*q,1.9); 
-# ================= living room (majlis) =================
+R(23.58,36,25.5,13.08,N=None,S=None,E=None,W=None,dl=20.,**CR)
+y0,y1=17.33*q,25.5*q; X=23.58*q; S0=13.08*q; Yn=25.5*q; XE=36*q
+MB('y',X,1,18.35*q,22.0*q,'emperador'); FL('y',X,1,y0,18.33*q); FL('y',X,1,22.02*q,22.95*q); panels('y',X,1,22.97*q,y1,0,H,n=1)
+panels('y',XE,-1,S0,Yn,0,H); MB('x',S0,1,X,XE,'calb'); panels('x',Yn,-1,X,27.2*q,0,H,n=1); panels('x',Yn,-1,31.1*q,XE,0,H,n=1); FL('x',Yn,-1,27.2*q,31.1*q)
+YT=20.1*q; tv('y',X+.02,1,YT,.98,1.36); wb('y',X+.02,X+.38,17.75*q,22.6*q,.30,.50,'walnut','y'); wb('y',X+.02,X+.386,17.73*q,22.62*q,.50,.525,'nero'); wb('y',X+.05,X+.35,17.85*q,22.5*q,.288,.298,'led')
+for y in(18.96,20.17,21.38): wb('y',X+.38,X+.3815,y*q-.003,y*q+.003,.31,.49,'black')
+mvase(X+.20,22.1*q,.525,.20,'matw',('p_white','p_blush'),.10); books(X+.20,18.35*q,.525,80); bowl(X+.20,19.0*q,.525,.085)
+ES=35.15*q; M=L(ES,S0+.05,180); LS=ES-25.45*q; mrun(M,LS,'v_cream',.92,3,False,True)
+def pil(M,x,m,s=.48,rot=0,y=-.40,z=.42,t=-22): pillow(M,x,y,z,s,s,.17,m,t,rot)
+pil(M,.40,'v_cognac',rot=-24); pil(M,.80,'v_stone',.44,rot=-6); pil(M,1.62,'v_forest',.46,rot=4); pil(M,2.56,'v_cognac',.44,rot=10); pil(M,2.24,'v_sandy',.40,rot=-4,y=-.46)
+M=L(ES,20.1*q,-90); mrun(M,20.1*q-S0-.97+.02,'v_cream',.92,1,True,False); pil(M,.42,'v_forest',rot=-8); pil(M,.78,'v_stone',.42,rot=4,y=-.46)
+wb('y',ES+.02,XE-.018,13.3*q,20.4*q,0,.76,'walnut','z'); wb('y',ES+.005,XE-.018,13.2*q,20.45*q,.76,.79,'nero'); globelamp((ES+XE)/2,14.0*q,.79,.10); mvase((ES+XE)/2,19.6*q,.79,.24,'matw',('p_white','p_blush'),.12); books((ES+XE)/2,17.2*q,.79,86,('charcoal','linen')); bowl((ES+XE)/2,16.3*q,.79,.09)
+rug(29.6*q,17.75*q,2.9,2.3,'rugs'); ctable(29.7*q,17.7*q,.44,.31,'calb'); ctable(29.7*q+.50,17.7*q+.36,.25,.42,'nero','brush'); books(29.7*q-.10,17.7*q-.12,.31,20); bouquet(29.7*q+.14,17.7*q+.08,.44,.10,('p_white','p_blush'),22); lathe((29.7*q+.14,17.7*q+.08,.31),[(0,0),(.05,0),(.06,.05),(.045,.10),(.04,.10)],'matw',36); bowl(29.7*q+.50,17.7*q+.36,.42,.08,'brush')
+bigmirror('x',S0+.024,1,26.1*q,34.75*q,1.0,2.70,3)
+halo(29.8*q,18.6*q,H-.02,[(.58,2.22,7,0,0,0),(.40,2.46,-9,5,.06,.03),(.25,2.68,8,-6,-.04,0)],46.)
+wb('x',Yn-.036,Yn-.34,27.7*q,30.6*q,.62,.78,'nero'); wb('x',Yn-.034,Yn-.33,27.72*q,30.58*q,.612,.62,'brush'); wb('x',Yn-.05,Yn-.30,27.8*q,30.5*q,.602,.611,'led'); frameart('x',Yn-.036,-1,29.15*q,1.02,.92,1.20,'moon','gun'); globelamp(27.98*q,Yn-.20,.78,.08); mvase(30.3*q,Yn-.20,.78,.20,'bronzeb',('p_white','p_peach'),.10); books(29.1*q,Yn-.20,.78,0,('linen','v_cognac'))
+for x in(26.85,31.45): msconce('x',Yn-.016,-1,x*q,1.75)
+dress('y',XE-.13,21.75*q,24.6*q,.02,3.06,'v_forest' if 0 else 'drapeK',.34,side=-1); mpot(35.15*q,21.0*q+.06,0,.42,.17,'planter',.78)
+# ---------- living room
 GRP[0]='living'
-R(8.08,21.16,38.17,26,N=P_,S='bois:ivoryw',E=None,W=None,dl=20.,**CR)
-XW,XE_=8.08*q,21.16*q; line('y',XW,1,26*q,38.17*q,0,H,'paint:travert','walnut')
-for a,b in((26.6,29.6),(30.2,33.2)): lattice('y',XW+.006,a*q,b*q,.45,2.75,.72,'jaliw',2,.006,1,'walnut',.045,'niche')
-line('y',XE_,-1,29.42*q,38.17*q,0,H,'marble:cremaw',None)
-for a,b in((29.5,30.9),(36.6,38.1)): line('y',XE_,-1,a*q,b*q,0,H-.22,'flute:walnut',None)
-YC=33.75*q; wb('y',XE_-.022,XE_-.05,31.0*q,36.5*q,.70,2.50,'emperador'); wb('y',XE_-.03,XE_-.036,30.96*q,36.54*q,.68,2.52,'ledsoft'); tv('y',XE_-.045,-1,YC,1.05,1.35); wb('y',XE_-.02,XE_-.36,30.2*q,37.3*q,.30,.52,'walnut','y'); wb('y',XE_-.02,XE_-.365,30.2*q,37.3*q,.52,.535,'cremaw'); wb('y',XE_-.05,XE_-.33,30.3*q,37.2*q,.287,.298,'led')
-vasefl(XE_-.19,30.9*q,.535,'goldp',.22,('p_white','p_peach'),.10); mabkhara(XE_-.19,36.7*q,.535,1.1); potpalm(XE_-.24,29.55*q,0,.40,.14,'gold',.55,'fern')
-SX=10.55*q; NY=38.17*q-.12
-run(L(19.35*q,NY,0) if 0 else L(SX,NY,0),18.95*q-SX,dep=.88,n=3,arml=False,armr=True,bh=.72)
-run(L(SX,29.3*q,90),NY-.88-29.3*q+.02,dep=.88,n=2,arml=True,armr=False,bh=.72)
-M=L(SX,NY,0); cus(M,.40,-.36,'v_burg',rot=26); cus(M,.74,-.38,'v_olive',rot=8); cus(M,1.42,-.38,'sadu',.38); cus(M,2.16,-.36,'v_olive',rot=-8); cus(M,1.88,-.40,'v_gold',.36)
-M=L(SX,29.3*q,90); cus(M,.40,-.36,'v_olive',rot=8); cus(M,.70,-.40,'sadu',.36)
-wb('y',SX-.02,SX-.19,29.35*q,33.5*q,0,.74,'walnut','z'); wb('y',SX-.012,SX-.20,29.3*q,33.55*q,.74,.765,'nero'); najdi('y',SX-.19,-1,29.5*q,33.4*q,.60); lamp(SX-.10,29.9*q,.765,.40,'goldp',12.); vasefl(SX-.10,32.9*q,.765,'ceramic',.18,('p_white',),.09)
-rugt(15.6*q,31.6*q,2.75,2.15,'rug_living'); drum(15.5*q,31.9*q,0,.46,.36,'calawall'); coffeeset(15.5*q-.10,31.9*q-.06,.36,.21,120); vasefl(15.5*q+.24,31.9*q+.16,.36,'goldp',.12,('p_white','p_rose'),.07)
-put('side',11.3*q,28.6*q,0,0,.0001); drum(11.45*q,28.55*q-.02,0,.19,.46,'nero'); lamp(11.45*q,28.55*q-.02,.46,.46,'goldp',14.)
-small_chandelier(15.3*q,31.7*q,H-.02,2.05,.58,3)
-dress('x',38.17*q-.07,9.4*q,20.6*q,.02,3.04,'drapeS',.34,side=-1)
-frameart('x',26*q+.03,1,12.4*q,1.25,1.2,.95,'dune') if 0 else frameart('x',26*q+.03,1,17.4*q,1.15,1.35,1.05,'dune'); frameart('x',26*q+.03,1,11.6*q,1.15,.85,1.05,'emerald')
-# passage
+R(8.08,21.16,38.17,26,N=None,S=None,E=None,W=None,dl=20.,**CR)
+XW,XE_=8.08*q,21.16*q; FL('y',XW,1,26*q,33.55*q); panels('y',XW,1,33.57*q,38.17*q,0,H,n=1)
+for y in(28.5,31.0): ledv('y',XW+.036,1,y*q,.0,H-.05)
+MB('y',XE_,-1,31.0*q,36.5*q,'calb'); FL('y',XE_,-1,29.42*q,30.98*q); FL('y',XE_,-1,36.52*q,38.17*q); panels('x',26*q,1,XW,23.7*q-.12,0,H); panels('x',38.17*q,-1,XW,XE_,0,H,n=1)
+YC=33.75*q; tv('y',XE_-.022,-1,YC,1.0,1.42); wb('y',XE_-.02,XE_-.38,29.9*q,37.5*q,.28,.48,'walnut','y'); wb('y',XE_-.02,XE_-.386,29.88*q,37.52*q,.48,.505,'nero'); wb('y',XE_-.05,XE_-.35,30.0*q,37.4*q,.268,.278,'led')
+for y in(31.8,33.7,35.6): wb('y',XE_-.38,XE_-.3815,y*q-.003,y*q+.003,.29,.47,'black')
+mvase(XE_-.20,30.6*q,.505,.24,'bronzeb',('p_white','p_peach'),.11); books(XE_-.20,36.8*q,.505,85); bowl(XE_-.20,36.0*q,.505,.085,'brush'); mpot(XE_-.22,29.45*q,0,.40,.14,'planter',.55)
+SX=10.55*q; NY=38.17*q-.12; M=L(SX,NY,0); mrun(M,18.95*q-SX,'v_greige',.92,3,False,True); pil(M,.40,'v_cream',rot=24); pil(M,.80,'v_cognac',.44,rot=6); pil(M,1.45,'v_stone',.44,rot=-4); pil(M,2.14,'v_forest',.46,rot=-8); pil(M,1.84,'v_cream',.40,rot=6,y=-.46)
+M=L(SX,29.3*q,90); mrun(M,NY-.92-29.3*q+.02,'v_greige',.92,2,True,False); pil(M,.42,'v_cognac',rot=8); pil(M,.76,'v_cream',.42,rot=-4,y=-.46)
+wb('y',SX-.02,SX-.19,29.35*q,33.5*q,0,.70,'walnut','z'); wb('y',SX-.012,SX-.20,29.3*q,33.55*q,.70,.725,'nero'); globelamp(SX-.105,29.9*q,.725,.075); mvase(SX-.105,32.9*q,.725,.18,'matw',('p_white',),.09); books(SX-.105,31.4*q,.725,88,('linen','charcoal'))
+rug(15.6*q,31.6*q,2.9,2.3,'rugt_'); ctable(15.4*q,31.9*q,.46,.31,'nero','brush'); ctable(15.4*q+.52,31.9*q-.36,.26,.42,'calb'); books(15.4*q-.08,31.9*q+.10,.31,-15,('linen','v_forest')); bowl(15.4*q+.12,31.9*q-.14,.31,.10,'brush'); lathe((15.4*q+.52,31.9*q-.36,.42),[(0,0),(.04,0),(.055,.06),(.032,.12),(.03,.12)],'matw',32); bouquet(15.4*q+.52,31.9*q-.36,.56,.075,('p_white','p_blush'),16)
+globes(15.3*q,31.7*q,H-.02,[(0,0,2.18,.115),(.28,.12,2.42,.085),(-.25,.16,2.34,.095),(.10,-.28,2.52,.075),(-.17,-.23,2.62,.065),(.33,-.14,2.70,.06),(-.36,-.06,2.76,.055)],9.)
+dress('x',38.17*q-.07,9.4*q,20.6*q,.02,3.06,'drapeK',.40,side=-1); frameart('x',26*q+.018,1,16.8*q,1.02,1.70,1.10,'dune','gun'); frameart('x',26*q+.018,1,11.5*q,1.02,.80,1.10,'moon','gun')
+# ---------- passage
 GRP[0]='pass'
-R(21.16,26.41,32.08,26,N=P_,S=None,E=P_,W=None,ceil='flat',down=1.5,dl=9.,floor='crema',skirt='cremaw'); line('x',26*q,1,21.16*q,26.41*q,0,H,P_,'cremaw')
-line('y',22.16*q,1,29.4*q,32.08*q,0,H,'marble:emperador',None); line('x',29.4*q,-1,21.16*q,22.16*q,0,H,'tex:walnut',None); archmirror('y',22.16*q+.024,1,30.75*q,.55,.62,1.95)
-sconce('y',26.41*q-.006,-1,30.6*q,1.9)
-# powder room
+R(21.16,26.41,32.08,26,N=None,S=None,E=None,W=None,ceil='flat',down=1.5,dl=9.,floor='calf',skirt=None); panels('x',32.08*q,-1,22.16*q,26.41*q,0,H,n=1); panels('y',26.41*q,-1,26*q,32.08*q,0,H,n=1); FL('y',22.16*q,1,29.4*q,32.08*q); FL('x',29.4*q,-1,21.16*q,22.16*q); bigmirror('y',22.16*q+.036,1,30.1*q,31.45*q,.18,2.62); msconce('y',26.41*q-.016,-1,30.6*q,1.75)
+# ---------- powder room
 GRP[0]='wet'
-R(22.16,26.41,38.17,32.58,N='marble:verde',S='marble:cremaw',E='marble:cremaw',W='marble:cremaw',floor='greige',skirt=None,ceil='flat',down=1.1,dl=10.); vanity(22.18*q,34.35*q,90,0,.62,top='nero'); wc(25.95*q-.0,36.65*q,-90,0) if 0 else wc(26.39*q,36.75*q,-90,0)
-# left bathroom
-R(0,7.58,32.92,26,N='marble:cremaw',S='marble:cremaw',E='marble:cremaw',W='marble:cremaw',floor='greige',skirt=None,ceil='flat',down=1.1,dl=13.)
-vanity(.024,30.35*q,90,0,.95); wc(.024,27.45*q,90,0)
-def glassbox(x0,x1,y0,y1,sides,rain=(0,0)):
-    """shower with clear glass, brass trims and a rain head; sides: (axis,c,a,b,door gap)"""
-    for ax,c,a,b,gap in sides:
-        e=b-gap; P=[(a,c,.03),(e,c,.03),(e,c,2.15),(a,c,2.15)] if ax=='x' else [(c,a,.03),(c,e,.03),(c,e,2.15),(c,a,2.15)]; quad(P,'glassf'); wb(ax,c-.012,c+.012,a,b,2.15,2.175,'goldp'); wb(ax,c-.025,c+.025,a,b,0,.03,'nero'); wb(ax,c-.008,c+.008,e-.008,e+.008,.03,2.15,'goldp')
-        if gap: wb(ax,c-.05,c-.035,e-.09,e-.078,.9,1.3,'goldp')
-    x,y=rain; cyl((x,y,2.28),.15,.014,'goldp',40); tube([(x,y,2.29),(x,y,H)],.011,'goldp',10); wb('x',y0+.0,y1,x0,x1,.0,.012,'nero')
-glassbox(4.75*q,7.5*q,29.9*q,32.85*q,(('x',29.9*q,4.75*q,7.5*q,.42),('y',4.75*q,29.9*q,32.85*q,0)),(6.2*q,31.5*q))
-line('y',7.58*q-.022,-1,29.9*q,32.9*q,0,H-.03,'tex:verde',None); cyl((0,0,0),.05,.02,'goldp',24,M=Matrix.Translation((7.58*q-.04,31.4*q,1.1))@Matrix.Rotation(-math.pi/2,4,'Y')); put('fern',.0,0,-9,0,.001)
-# bathroom between bedroom and dressing
-R(13.33,17.91,7.83,0,N='marble:cremaw',S='marble:emperador',E='marble:cremaw',W='marble:cremaw',floor='greige',skirt=None,ceil='flat',down=1.1,dl=13.)
-vanity(17.89*q,6.35*q,-90,0,.72); wc(17.89*q,2.35*q,-90,0); glassbox(13.37*q,15.35*q,.03,3.75*q,(('y',15.35*q,.03,3.75*q,.46),('x',3.75*q,13.37*q,15.35*q,0)),(14.35*q,1.6*q))
-# dressing
-R(18.42,23.0,7.83,0,N=P_,S=P_,E=P_,W='bois:ivoryw',floor='crema',skirt='cremaw',ceil='flat',down=1.1,dl=12.)
-wardrobe('y',23.0*q-.01,-1,.35*q,7.55*q,0,2.7,.42,seed=3); mirrorpanel('y',18.42*q+.008,1,1.6*q,3.6*q,.25,2.25); rugt(20.0*q,2.0*q,.82,1.05,'rug_master'); rbox((20.0*q,1.75*q,.24),(.42,.42,.36),.06,'v_blue'); lathe((20.0*q,1.75*q,0),[(.17,0),(.17,.06)],'goldp',40); 
-frameart('y',18.42*q+.02,1,5.9*q,1.2,.5,.8,'dune'); small_chandelier(20.5*q,4.4*q,H-.02,2.62,.20,2)
-# balcony
+BR=dict(N=None,S=None,E=None,W=None,skirt=None,ceil='flat',down=1.1)
+R(22.16,26.41,38.17,32.58,floor='calf',dl=11.,**BR); MB('y',22.16*q,1,32.58*q,38.17*q,'emperador'); MB('x',38.17*q,-1,22.16*q,26.41*q); MB('x',32.58*q,1,22.16*q,26.41*q); MB('y',26.41*q,-1,32.58*q,38.17*q)
+mvanity(22.16*q+.024,34.4*q,90,.66,(1.02,2.25),'nero'); mwc(26.41*q-.024,36.7*q,-90,'emperador'); towels('y',22.16*q+.022,1,36.6*q,1.25)
+# ---------- large bathroom
+R(0,7.58,32.92,26,floor='greyst',dl=14.,**BR); MB('y',0,1,26*q,32.92*q,'greyst'); MB('x',32.92*q,-1,0,4.75*q,'greyst'); MB('x',32.92*q,-1,4.75*q,7.58*q,'calb'); MB('y',7.58*q,-1,29.9*q,32.92*q,'calb'); FL('y',7.58*q,-1,26*q,29.88*q); MB('x',26*q,1,0,7.58*q,'greyst')
+mvanity(.024,30.35*q,90,1.02,(1.02,2.16)); mwc(.024,27.45*q,90,'greyst'); mshower(4.75*q,7.5*q,29.9*q,32.85*q,(('x',29.9*q,4.75*q,7.5*q,.50),('y',4.75*q,29.9*q,32.85*q,0)),(6.2*q,31.5*q)); niche('y',7.58*q-.024,-1,30.9*q,32.1*q,1.10,1.60); towels('x',32.92*q-.022,-1,3.75*q,1.22)
+cyl((0,0,0),.045,.02,'brush',24,M=Matrix.Translation((7.58*q-.045,30.4*q,1.1))@Matrix.Rotation(-math.pi/2,4,'Y'))
+# ---------- bathroom beside the dressing room
+R(13.33,17.91,7.83,0,floor='calf',dl=14.,**BR); MB('x',7.83*q,-1,13.33*q,17.91*q); MB('x',0,1,13.33*q,17.91*q,'verde'); MB('y',13.33*q,1,0,7.83*q); MB('y',17.91*q,-1,0,7.83*q)
+mvanity(17.91*q-.024,6.2*q,-90,.80,(1.02,2.25)); mwc(17.91*q-.024,2.35*q,-90,'calb'); mshower(13.37*q,15.35*q,.03,3.75*q,(('y',15.35*q,.03,3.75*q,.50),('x',3.75*q,13.37*q,15.35*q,0)),(14.35*q,1.7*q)); niche('y',13.33*q+.024,1,1.2*q,2.6*q,1.10,1.60); towels('y',13.33*q+.022,1,4.7*q,1.22,('v_stone',)) if 0 else None
+# ---------- dressing room
+R(18.42,23.0,7.83,0,floor='oakfloor',dl=12.,**BR); panels('x',7.83*q,-1,18.42*q,23*q,0,H,n=1); panels('x',0,1,18.42*q,23*q,0,H,n=1); FL('y',18.42*q,1,0,4.6*q); panels('y',18.42*q,1,4.6*q,7.83*q,0,H,n=1); panels('y',23*q,-1,0,7.83*q,0,H,n=1)
+wardrobe('y',23.0*q-.018,-1,.2*q,7.6*q,0,2.98,.42,seed=3); bigmirror('y',18.42*q+.036,1,.9*q,3.5*q,.16,2.62); rug(20.0*q,2.2*q,.90,1.15,'rugs'); lathe((20.0*q,2.0*q,0),[(0,.0),(.17,0),(.17,.03),(.19,.03)],'gun',56); lathe((20.0*q,2.0*q,0),[(.19,.03),(.215,.05),(.22,.20),(.22,.34),(.20,.40),(.15,.425),(0,.432)],'v_cognac',56); halo(20.5*q,4.2*q,H-.02,[(.24,2.72,0,0,0,0)],22.); frameart('y',18.42*q+.018,1,5.75*q,1.05,.55,.95,'moon','gun')
+# ---------- balcony
 GRP[0]='balc'
-R(0,7.58,38.17,33.59,N='paint:sandl',S='paint:travert',E='paint:sandl',W='paint:sandl',floor='greige',skirt=None,ceil='flat',down=1.3,dl=10.); put('lounge',.62,35.0*q,0,125,1.,{'abric':'v_cream','heen':'v_cream'}) ; rugt(.85,35.55*q,1.2,.95,'rug_bgreen'); potpalm(.32,37.35*q,0,.44,.19,'gold',.95); drum(1.28,34.55*q,0,.17,.42,'nero'); dallah(1.28,34.55*q,.42,.75,60); finjan(1.36,34.55*q+.07,.42); lattice('y',.004,34.0*q,37.6*q,.3,2.7,.5,'jaliw',2,.006,1,'walnut',.045,'niche')
-# ================= kitchen =================
+R(0,7.58,38.17,33.59,N=None,S=None,E=None,W=None,floor='deck',skirt=None,ceil='flat',down=1.3,dl=10.); line('x',38.17*q,-1,0,7.58*q,0,H,'tex:stonew',None); line('x',33.59*q,1,0,7.58*q,0,H,'tex:stonew',None); line('y',7.58*q,-1,33.59*q,38.17*q,0,H,'tex:stonew',None); FL('y',0,1,33.59*q,38.17*q); ledv('y',.036,1,35.9*q,0,H-.05)
+put('lounge',.66,34.95*q,0,122,1.,{'abric':'v_cream','heen':'v_cream'}); rug(.95,35.55*q,1.25,.95,'rugs'); ctable(1.32,34.5*q,.17,.42,'nero','brush'); mpot(.34,37.35*q,0,.50,.19,'matw',.95,'areca'); mpot(7.05*q,34.1*q if 0 else 37.55*q,0,.36,.15,'charcoal',.60)
+# ---------- kitchen
 GRP[0]='kit'
-R(13.33,23.17,25.5,17.67,N='marble:calawall',S=P_,E=P_,W='marble:calawall',dl=20.,**CR)
-kx0,kx1,ky0,ky1=13.33*q,23.17*q,17.67*q,25.5*q; XF=20.75*q
-cab('y',kx0+.004,1,ky0+.004,ky1-.004,.10,.86,.58,'walnut'); cab('x',ky1-.004,-1,kx0+.6,XF,.10,.86,.58,'walnut'); cab('x',ky0+.004,1,kx0+.6,19.55*q,.10,.86,.50,'walnut')
-for r in((kx0,ky0,kx0+.53,ky1),(kx0,ky1-.53,XF,ky1),(kx0,ky0,19.5*q,ky0+.45)): box(r[0],r[1],0,r[2],r[3],.10,'black')
-for r in((kx0,ky0,kx0+.61,ky1),(kx0+.61,ky1-.61,XF,ky1),(kx0+.61,ky0,19.6*q,ky0+.53)): box(r[0],r[1],.86,r[2],r[3],.90,'nero')
-# sink then hob on the west counter, as drawn
-sy=20.45*q; box(kx0+.12,sy-.24,.902,kx0+.50,sy+.24,.905,'steel'); box(kx0+.145,sy-.215,.9055,kx0+.475,sy+.215,.906,'charcoal'); tube([(kx0+.07,sy,.90),(kx0+.07,sy,1.24),(kx0+.12,sy,1.30),(kx0+.26,sy,1.30),(kx0+.27,sy,1.22)],.013,'goldp',12)
-hy=22.15*q; box(kx0+.07,hy-.29,.902,kx0+.55,hy+.29,.909,'black')
-for dx in(.19,.42):
-    for dy in(-.15,.15): lathe((kx0+dx,hy+dy,.909),[(.075,0),(.078,.001),(.070,.001)],'steel',30); lathe((kx0+dx,hy+dy,.909),[(0,.02),(.03,.02),(.035,0)],'goldp',20)
-put('pots',kx0+.30,hy,.915,90,.75) ; wb('y',kx0+.02,kx0+.40,hy-.36,hy+.36,1.72,H-.2,'goldp') if 0 else None
-wb('y',kx0+.02,kx0+.44,hy-.38,hy+.38,1.74,1.84,'gold'); wb('y',kx0+.02,kx0+.28,hy-.22,hy+.22,1.84,H-.02,'gold'); wb('y',kx0+.05,kx0+.41,hy-.30,hy+.30,1.735,1.74,'led')
-def gcab(ax,c,d,a,b,z0,z1,n):   # lit glass wall cabinets
-    dep=.33; w=(b-a)/n; wb(ax,c,c+d*.015,a,b,z0,z1,'walnutd'); 
-    for z in(z0,z0+(z1-z0)*.5,z1-.02): wb(ax,c,c+d*(dep-.02),a,b,z,z+.018,'walnut')
-    for i in range(n+1): x=min(max(a+w*i,a+.009),b-.009); wb(ax,c,c+d*(dep-.02),x-.009,x+.009,z0,z1,'walnut','z')
-    r=random.Random(int(a*100))
-    for i in range(n):
-        p,e=a+w*i,a+w*(i+1); P=[(p,c+d*dep,z0),(e,c+d*dep,z0),(e,c+d*dep,z1),(p,c+d*dep,z1)] if ax=='x' else [(c+d*dep,p,z0),(c+d*dep,e,z0),(c+d*dep,e,z1),(c+d*dep,p,z1)]; quad(P,'glassf')
-        for rr in((p+.002,p+.022,z0,z1),(e-.022,e-.002,z0,z1),(p,e,z0,z0+.02),(p,e,z1-.02,z1)): wb(ax,c+d*(dep-.008),c+d*(dep+.010),*rr,'goldp')
-        for zz in(z0+.018,z0+(z1-z0)*.5+.018):
-            for k in range(2): 
-                x=p+(e-p)*(.3+.4*k); u,v=(x,c+d*.16) if ax=='x' else (c+d*.16,x)
-                if r.random()<.5: lathe((u,v,zz),[(0,0),(.055,0),(.07,.10),(.066,.10),(.05,.01)],r.choice(('ceramic','ceramic','goldp')),24)
-                else: 
-                    for s_ in range(4): lathe((u,v,zz+.018*s_),[(0,.004),(.05,.004),(.08,.018),(.082,.018),(.052,0)],'ceramic',24)
-        wb(ax,c+d*.02,c+d*.03,p+.03,e-.03,z1-.032,z1-.024,'led')
-gcab('y',kx0+.022,1,ky0+.03,hy-.42,1.50,2.55,3); gcab('x',ky1-.022,-1,kx0+.40,XF-.03,1.50,2.55,4)
-cab('y',kx0+.004,1,ky0+.004,hy-.42,2.56,3.08,.35,'walnut',3); cab('x',ky1-.004,-1,kx0+.38,XF,2.56,3.08,.35,'walnut',4); wb('x',ky1-.03,ky1-.33,kx0+.42,XF-.05,1.488,1.497,'led'); wb('y',kx0+.03,kx0+.33,ky0+.05,hy-.45,1.488,1.497,'led')
-wb('x',ky1-.01,ky1-.70,XF,kx1-.005,0,2.55,'charcoal'); wb('x',ky1-.70,ky1-.715,XF+.012,(XF+kx1)/2-.003,.04,2.53,'steel','z'); wb('x',ky1-.70,ky1-.715,(XF+kx1)/2+.003,kx1-.015,.04,2.53,'steel','z')
-for s_ in(-1,1): x=(XF+kx1)/2+s_*.04; tube([(x,ky1-.715,.75),(x,ky1-.755,.75),(x,ky1-.755,1.85),(x,ky1-.715,1.85)],.010,'goldp',10)
-cab('x',ky1-.004,-1,XF,kx1-.005,2.56,3.08,.66,'walnut',2)
-put('kettle',kx0+1.25,ky1-.28,.90,150,.85); put('board',kx0+1.05,ky0+.27,.90,100,.65); vasefl(kx0+.30,ky0+.22,.90,'ceramic',.20,('p_white','p_yellow'),.09); dates(kx0+1.72,ky1-.30,.90,.10); lathe((kx0+.75,ky1-.30,.90),[(0,.01),(.10,.015),(.14,.07),(.145,.07),(.11,0),(0,0)],'goldp',36)
-for i in range(6): a=i*2.4; lathe((kx0+.75+.06*math.cos(a),ky1-.30+.06*math.sin(a),.95),[(0,-.033),(.028,-.02),(.035,0),(.028,.022),(0,.03)],('v_gold','p_yellow','p_peach')[i%3],16)
-small_chandelier(18.9*q,20.9*q,H-.02,2.50,.30,2)
-# ================= dining, in the central lobby =================
+R(13.33,23.17,25.5,17.67,N=None,S=None,E=None,W=None,dl=20.,**CR); kx0,kx1,ky0,ky1=13.33*q,23.17*q,17.67*q,25.5*q; XF=20.75*q; XT=XF
+MB('x',ky1,-1,kx0,kx1); MB('y',kx0,1,ky0,ky1); panels('x',ky0,1,kx0,kx1,0,H,n=2); panels('y',kx1,-1,ky0,ky1,0,H,n=2)
+def base(ax,c,d,a,b,dep,n,m='walnut',only=None):   # handleless base units with a recessed grip and brass line
+    a,b=min(a,b),max(a,b); wb(ax,c,c+d*(dep-.06),a,b,0,.10,'black'); wb(ax,c,c+d*(dep-.022),a,b,.10,.855,'black'); w=(b-a)/n
+    for i in range(n): wb(ax,c+d*(dep-.022),c+d*dep,a+w*i+.0015,a+w*(i+1)-.0015,.10,.805,(only or {}).get(i,m),'z')
+    wb(ax,c+d*(dep-.022),c+d*(dep+.001),a,b,.803,.809,'brush'); wb(ax,c+d*(dep-.05),c+d*(dep-.045),a,b,.835,.842,'led')
+sy=20.45*q; hy=22.15*q
+base('y',kx0+.024,1,ky0+.02,ky1-.02,.58,4); base('x',ky1-.024,-1,kx0+.604,XF,.58,3); base('x',ky0+.018,1,kx0+.604,19.55*q,.50,2)
+wb('y',kx0+.60,kx0+.6085,hy-.29,hy+.29,.14,.72,'hobg'); wb('y',kx0+.6085,kx0+.630,hy-.24,hy+.24,.655,.668,'brush'); wb('y',kx0+.6085,kx0+.6095,hy-.10,hy+.10,.685,.70,'screen')   # oven under the hob
+CT='calb'; bx=lambda *r: box(r[0],r[1],.855,r[2],r[3],.90,CT); s0,s1,u0,u1=sy-.26,sy+.26,kx0+.13,kx0+.52
+bx(kx0+.02,ky0+.018,kx0+.625,s0); bx(kx0+.02,s1,kx0+.625,ky1-.02); bx(kx0+.02,s0,u0,s1); bx(u1,s0,kx0+.625,s1); bx(kx0+.625,ky1-.625,XF,ky1-.02); bx(kx0+.625,ky0+.018,19.56*q,ky0+.54); box(19.56*q,ky0+.018,0,19.56*q+.03,ky0+.54,.90,CT)
+for r in((u0-.002,s0,.68,u0,s1,.857),(u1,s0,.68,u1+.002,s1,.857),(u0,s0-.002,.68,u1,s0,.857),(u0,s1,.68,u1,s1+.002,.857),(u0,s0,.678,u1,s1,.682)): box(*r,'steel')
+cyl(((u0+u1)/2,sy,.682),.035,.003,'gun',28); tube([(kx0+.075,sy,.90),(kx0+.075,sy,1.20)]+[(kx0+.075+.10*(1-math.cos(math.pi*i/14)),sy,1.20+.10*math.sin(math.pi*i/14)) for i in range(1,15)]+[(kx0+.275,sy,1.12)],.011,'brush',14); tube([(kx0+.075,sy+.02,.96),(kx0+.075,sy+.075,.985)],.006,'brush',10)
+box(kx0+.09,hy-.30,.900,kx0+.56,hy+.30,.906,'hobg')
+for dx,dy,r_ in((.21,-.15,.085),(.21,.15,.105),(.43,-.15,.105),(.43,.15,.08)): lathe((kx0+dx,hy+dy,.9062),[(r_,0),(r_+.0025,.0003),(r_+.005,0)],'steel',56)
+put('pots',kx0+.27,hy+.0,.907,90,.70)
+def upper(ax,c,d,a,b,z0,z1,n,pat,dep=.34):   # lit bronze-glass and lacquer wall units
+    w=(b-a)/n; r=random.Random(int(a*77)); wb(ax,c,c+d*.012,a,b,z0,z1,'walnutd'); f=lambda o0,o1,p,q_,s_,e,m,g=None: wb(ax,c+d*o0,c+d*o1,p,q_,s_,e,m,g)
+    for z_ in(z0,z1-.018): f(0,dep-.022,a,b,z_,z_+.018,'greige_l' if pat=='s' else 'walnut')
+    for i in range(n+1): x=min(max(a+w*i,a+.009),b-.009); f(0,dep-.022,x-.009,x+.009,z0+.018,z1-.018,'greige_l' if pat=='s' else 'walnut','z')
+    for i,k in enumerate(pat):
+        p,e=a+w*i,a+w*(i+1)
+        if k=='g':
+            P=[(p+.002,c+d*(dep-.008),z0),(e-.002,c+d*(dep-.008),z0),(e-.002,c+d*(dep-.008),z1),(p+.002,c+d*(dep-.008),z1)]; P=P if ax=='x' else [(y_,x_,z_) for x_,y_,z_ in P]; quad(P,'glassbz')
+            for rr in((p+.002,p+.018,z0,z1),(e-.018,e-.002,z0,z1),(p+.018,e-.018,z0,z0+.016),(p+.018,e-.018,z1-.016,z1)): f(dep-.020,dep,*rr,'gun')
+            zs=[z0+.018+(z1-z0-.036)*t for t in(1/3,2/3)]
+            for z_ in zs: f(.012,dep-.05,p+.01,e-.01,z_,z_+.008,'glassf'); f(.013,.020,p+.01,e-.01,z_-.010,z_-.002,'led')
+            f(.014,.022,p+.02,e-.02,z1-.034,z1-.026,'led'); f(.014,.020,p+.02,e-.02,z0+.020,z0+.026,'led')
+            for z_ in(z0+.02,zs[0]+.008,zs[1]+.008):
+                for t in(.28,.55,.80):
+                    x=p+(e-p)*t; u,v=(x,c+d*.16) if ax=='x' else (c+d*.16,x); g=r.random()
+                    if g<.40: lathe((u,v,z_),[(0,0),(.028,0),(.034,.09),(.031,.09),(.025,.006),(0,.006)],r.choice(('glassf','matw')),22)
+                    elif g<.80:
+                        for s_ in range(5): lathe((u,v,z_+.012*s_),[(0,.003),(.05,.003),(.075,.014),(.077,.014),(.052,0)],'matw',26)
+                    else: lathe((u,v,z_),[(0,0),(.04,0),(.055,.07),(.030,.13),(.032,.14)],'bronzeb',26)
+        else: f(dep-.022,dep,p+.0015,e-.0015,z0,z1,'greige_l','z')
+upper('y',kx0+.024,1,ky0+.02,hy-.40,1.48,2.46,2,'gg'); upper('y',kx0+.024,1,hy-.40,hy+.40,1.62,2.46,1,'s',.40); upper('y',kx0+.024,1,hy+.40,ky1-.02,1.48,2.46,1,'s'); upper('x',ky1-.024,-1,kx0+.364,XF-.005,1.48,2.46,4,'gsgg' if 0 else 'gggg')
+wb('y',kx0+.05,kx0+.40,hy-.36,hy+.36,1.612,1.62,'hobg'); wb('y',kx0+.08,kx0+.10,hy-.30,hy+.30,1.606,1.612,'led')
+wb('y',kx0+.024,kx0+.364,ky0+.02,ky1-.02,2.475,H-.18,'greige_l','z'); wb('x',ky1-.024,ky1-.364,kx0+.364,XF,2.475,H-.18,'greige_l','z')
+for i in range(1,5): x=kx0+.364+(XF-kx0-.369)*i/4; wb('x',ky1-.364,ky1-.3645,x-.0015,x+.0015,2.475,H-.18,'black')
+wb('x',ky1-.03,ky1-.345,kx0+.38,XF-.01,1.470,1.478,'led'); wb('y',kx0+.03,kx0+.345,ky0+.03,hy-.42,1.470,1.478,'led')
+wb('x',ky1-.02,ky1-.66,XF,kx1-.018,0,H-.18,'gun'); xm=(XF+kx1)/2-.01   # tall units: hidden fridge and freezer behind lacquer doors
+for (p,e) in((XF+.004,xm-.002),(xm+.002,kx1-.022)):
+    for (s_,t) in((.10,.86),(.864,2.44),(2.444,H-.182)): wb('x',ky1-.66,ky1-.682,p,e,s_,t,'greige_l','z')
+for s_ in(-1,1): x=xm+s_*.035; wb('x',ky1-.682,ky1-.700,x-.007,x+.007,.95,2.10,'brush')
+mvase(kx0+1.30,ky1-.26,.90,.24,'bronzeb',(),.09); put('board',kx0+1.05,ky0+.27,.90,100,.62); mvase(kx0+.30,ky0+.24,.90,.20,'matw',('p_white','p_yellow'),.09); bowl(kx0+1.78,ky1-.30,.90,.13,'matw')
+for i in range(6): a=i*2.4; lathe((kx0+1.78+.055*math.cos(a),ky1-.30+.055*math.sin(a),.955),[(0,-.033),(.028,-.02),(.035,0),(.028,.022),(0,.03)],('v_mustard','p_yellow','p_peach')[i%3],20)
+for i in range(3): cyl((kx0+.80+.10*i,ky1-.14,.90),.036,.15+.035*(i%2),('matw','bronzeb','greige_l')[i],32)
+barlight(18.9*q,20.7*q,H-.02,2.38,1.35)
+# ---------- dining
 GRP[0]='din'
-R(13.17,23.17,17.33,8.17,N='bois:ivoryw',S='bois:ivoryw',E=None,W='bois:ivoryw',dl=18.,**CR); line('y',23.17*q,-1,8.17*q,13.08*q,0,H,'bois:ivoryw','cremaw')
-box(23.17*q,13.08*q,H-.20,23.58*q,17.33*q,H+.02,'ceil'); 
-line('y',23.58*q,1,8.33*q,8.34*q,0,.01,P_,None)
+R(13.17,23.17,17.33,8.17,N=None,S=None,E=None,W=None,dl=18.,**CR)
+panels('x',17.33*q,-1,13.17*q,23.17*q,0,H); panels('x',8.17*q,1,13.17*q,16.85*q,0,H,n=1); FL('x',8.17*q,1,16.87*q,19.03*q); panels('x',8.17*q,1,19.05*q,23.17*q,0,H,n=1); panels('y',13.17*q,1,8.17*q,17.33*q,0,H,n=1); panels('y',23.17*q,-1,8.17*q,13.08*q,0,H,n=1)
+box(23.17*q,13.08*q,H-.18,23.58*q,17.33*q,H+.02,'ceil'); wb('x',13.08*q+.001,13.08*q+.016,23.15*q,23.58*q+.0,0,H,'silk','z')
 DX,DY=18.17*q,12.75*q
-for r_,m_ in((.98,'emperador'),(.955,'crema'),(.90,'verde'),(.885,'crema')): lathe((DX,DY,0),[(0,.0012+(.98-r_)*.004),(r_,.0012+(.98-r_)*.004)],m_,96)
-drum(DX,DY,0,.53,.75,'calawall')
-for k in range(4): a=45+90*k; chair(DX+.545*math.cos(math.radians(a)),DY+.545*math.sin(math.radians(a)),a-90,'v_olive' if k%2 else 'v_cream')
-lathe((DX,DY,.75),[(0,.004),(.20,.004),(.215,.014),(.20,0),(0,0)],'goldp',56); urn(DX,DY,.755,.20,'goldp',('p_white','p_blush','p_peach'),.13)
+lathe((DX,DY,0),[(0,0),(.29,0),(.29,.012),(.24,.03),(.12,.24),(.085,.40),(.12,.56),(.24,.70),(.26,.715),(0,.715)],'bronzeb',96); lathe((DX,DY,0),[(0,.715),(.50,.715),(.535,.728),(.54,.742),(.532,.752),(0,.752)],'calb',120)
+for k in range(4): a=45+90*k; chair(DX+.545*math.cos(math.radians(a)),DY+.545*math.sin(math.radians(a)),a-90,'v_forest')
+lathe((DX,DY,.752),[(0,0),(.05,0),(.075,.04),(.08,.09),(.05,.15),(.032,.17),(.03,.17)],'matw',48); bouquet(DX,DY,.752+.24,.12,('p_white','p_blush'),30)
 for k in range(4):
-    a=math.radians(45+90*k); x,y=DX+.365*math.cos(a),DY+.365*math.sin(a); lathe((x,y,.75),[(0,.006),(.09,.006),(.12,.016),(.122,.013),(.09,0),(0,0)],'ceramic',40); lathe((x,y,.75),[(.1212,.0155),(.123,.0145)],'goldp',40); rbox((0,0,0),(.09,.048,.012),.005,'sadu',Tm(x,y,.773,45+90*k)); lathe((x+.15*math.cos(a+1.45),y+.15*math.sin(a+1.45),.75),[(0,.004),(.03,.0),(.006,.008),(.005,.07),(.032,.10),(.036,.16),(.034,.16),(.028,.10),(0,.075)],'glassf',24)
-small_chandelier(DX,DY,H-.02,2.02,.46,3)
-frameart('x',8.17*q+.03,1,17.95*q,1.2,.52,1.0,'dune') ; frameart('x',17.33*q-.03,-1,16.6*q,1.15,1.35,1.0,'emerald')
-for x in(13.75,22.45): sconce('x',8.17*q+.008,1,x*q,1.9)
-sconce('y',13.17*q+.008,1,12.45*q,1.9); sconce('y',23.17*q-.008,-1,12.3*q,1.9)
+    a=math.radians(45+90*k); x,y=DX+.375*math.cos(a),DY+.375*math.sin(a); lathe((x,y,.752),[(0,.005),(.09,.005),(.118,.013),(.120,.011),(.09,0),(0,0)],'greige_l',56); lathe((x,y,.757),[(0,.004),(.06,.004),(.085,.012),(.087,.010),(.06,0),(0,0)],'matw',48); rbox((0,0,0),(.09,.045,.010),.004,'linen',Tm(x,y,.772,45+90*k)); lathe((x+.15*math.cos(a+1.45),y+.15*math.sin(a+1.45),.752),[(0,.004),(.03,.0),(.006,.008),(.005,.07),(.032,.10),(.036,.16),(.034,.16),(.028,.10),(0,.075)],'glassf',24)
+halo(DX,DY,H-.02,[(.46,2.02,0,0,0,0),(.30,2.22,0,0,0,0)],40.)
+frameart('x',17.33*q-.018,-1,16.6*q,1.05,1.30,1.05,'emerald','gun'); frameart('x',8.17*q+.036,1,17.95*q,1.10,.46,1.0,'moon','gun')
+msconce('y',13.17*q+.016,1,12.45*q,1.75); msconce('y',23.17*q-.016,-1,12.3*q,1.75)
 wb('x',17.4*q+.002,17.33*q-.014,23.15*q,23.58*q+.026,0,H,'walnutd','z')
 for k in range(4): x=23.20*q+.036*k; wb('x',17.33*q,17.33*q-.034,x-.0165+.01,x+.0165+.01,0,H-.02,'walnut','z')
-# ================= bedrooms =================
+# ---------- bedrooms
+BD=dict(N=None,S=None,E=None,W=None,dl=16.,floor='oakfloor',skirt=None,drop=.17,band=.42)
 GRP[0]='bedB'
-R(0,12.83,25.5,13.0,N='bois:ivoryw',S='bois:ivoryw',E=P_,W=P_,dl=16.,**CR)
-M=lowbed(.02,19.45*q,90,'v_olive','v_olive'); rugt(1.75,19.45*q,2.6,2.75,'rug_bgreen',0,0) if 0 else rugt(1.95,19.45*q,2.75,2.05,'rug_bgreen',0,90)
-settee(L(2.17,19.45*q-.72,90),1.44,'v_cream'); closedrobe('y',12.83*q-.006,-1,16.6*q,24.9*q); dress('y',.09,16.3*q,22.8*q,1.02,3.04,'drapeG',.34,side=1); small_chandelier(1.9,19.45*q,H-.02,2.35,.42,2)
-frameart('x',13.0*q+.03,1,5.0*q,1.25,1.3,.95,'emerald'); potpalm(.30,13.95*q,0,.40,.17,'gold',.80,'fern'); cus(L(2.17,19.45*q-.72,90),.32,-.20,'v_burg',.34,.42); cus(L(2.17,19.45*q-.72,90),1.12,-.20,'sadu',.34,.42)
-frameart('x',25.5*q-.03,-1,9.4*q,1.3,.75,1.0,'dune')
+R(0,12.83,25.5,13.0,**BD); panels('x',25.5*q,-1,0,12.83*q,0,H); panels('x',13.0*q,1,0,12.83*q,0,H); panels('y',0,1,13*q,25.5*q,0,H); panels('y',12.83*q,-1,13*q,25.5*q,0,H,n=1)
+mbed(.018,19.45*q,90,'v_sandy','v_cognac',cush=('v_cognac','v_cream')); rug(2.05,19.45*q,1.75,2.75,'rugt_'); mrobe('y',12.83*q-.018,-1,16.6*q,25.2*q,'gsg',seed=5); dress('y',.10,16.3*q,22.8*q,1.28,3.06,'drapeI',.36,side=1)
+globes(1.95,19.45*q,H-.02,[(0,0,2.40,.10),(.20,.12,2.60,.075),(-.17,.14,2.66,.07),(.04,-.22,2.72,.06)],9.); frameart('x',13.0*q+.018,1,5.6*q,1.05,1.55,1.0,'dune','gun'); mpot(.27,13.85*q,0,.40,.16,'planter',.72)
 GRP[0]='bedA'
-R(0,12.83,12.5,0,N='bois:ivoryw',S=P_,E='bois:ivoryw',W=P_,dl=16.,**CR)
-M=lowbed(6.25*q,.02,180,'v_blue','v_blue'); rugt(6.25*q,1.95,2.75,2.05,'rug_blue'); settee(L(6.25*q+.72,2.17,180),1.44,'v_cream'); closedrobe('x',12.5*q-.006,-1,.1*q,9.3*q); dress('x',.09,2.1*q,10.2*q,1.02,3.04,'drapeB',.34,side=1); dress('y',.09,3.8*q,8.45*q,.02,3.04,'drapeB',.26,side=1); small_chandelier(6.25*q,1.95,H-.02,2.35,.42,2)
-potpalm(.36,1.0*q+.05,0,.42,.18,'gold',.80,'fern'); Ms=L(6.25*q+.72,2.17,180); cus(Ms,.32,-.20,'v_blue',.34,.42); cus(Ms,1.12,-.20,'sadu',.34,.42); mirrorpanel('y',12.83*q-.012,-1,4.6*q,6.7*q,.25,2.35)
+R(0,12.83,12.5,0,**BD); panels('x',12.5*q,-1,0,12.83*q,0,H,n=1); panels('x',0,1,0,12.83*q,0,H); panels('y',0,1,0,12.5*q,0,H); panels('y',12.83*q,-1,0,12.5*q,0,H)
+mbed(6.25*q,.018,180,'v_ink','v_ink',cush=('v_ink',)); rug(6.25*q,2.05,2.75,1.75,'rugn'); mrobe('x',12.5*q-.018,-1,.15*q,9.3*q,'sgs',seed=8,lac='greige_l'); dress('x',.10,2.1*q,10.2*q,1.28,3.06,'drapeK',.36,side=1); dress('y',.10,3.8*q,8.45*q,.02,3.06,'drapeK',.30,side=1)
+halo(6.25*q,1.95,H-.02,[(.42,2.40,0,0,0,0),(.26,2.60,0,0,0,0)],34.); bigmirror('y',12.83*q-.018,-1,3.2*q,5.4*q,.16,2.45); frameart('y',12.83*q-.018,-1,7.0*q,1.05,.60,.85,'moon','gun')
 GRP[0]='bedM'
-R(23.5,36,12.5,0,N='bois:ivoryw',S=P_,E='bois:ivoryw',W='bois:ivoryw',dl=16.,**CR)
-MX=30.0*q; M=lowbed(MX,.02,180,'v_olive','v_burg',2.85); rugt(MX,1.95,2.85,2.10,'rug_master'); settee(L(MX+.74,2.17,180),1.48,'v_olive'); closedrobe('x',12.5*q-.006,-1,26.9*q,35.9*q); dress('x',.09,26.3*q,33.7*q,1.02,3.04,'drapeS',.34,side=1); small_chandelier(MX,1.95,H-.02,2.30,.48,3)
-mirrorpanel('y',23.5*q+.012,1,2.4*q,5.4*q,.20,2.45); Ms=L(MX+.74,2.17,180); cus(Ms,.32,-.20,'v_gold',.34,.42); cus(Ms,1.16,-.20,'sadu',.34,.42); lattice('y',36*q-.03,6.2*q,10.2*q,.75,2.65,.5,'jali',2,.012,-1,'walnut',.05,'niche'); potpalm(35.2*q,4.9*q,0,.42,.18,'gold',.80,'fern')
+R(23.5,36,12.5,0,**BD); panels('x',12.5*q,-1,23.5*q,36*q,0,H,n=1); panels('x',0,1,23.5*q,36*q,0,H); panels('y',23.5*q,1,0,12.5*q,0,H,n=2); FL('y',36*q,-1,0,12.5*q)
+MX=30.0*q; mbed(MX,.018,180,'v_forest','v_sandy',3.05,cush=('v_forest','v_cream')); rug(MX,2.15,2.95,1.95,'rugs'); msettee(L(MX+.74,2.22,180),1.48,'v_cream'); mrobe('x',12.5*q-.018,-1,26.85*q,35.85*q,'gmsg',seed=11); dress('x',.10,26.3*q,33.7*q,1.28,3.06,'drapeK',.36,side=1)
+halo(MX,1.95,H-.02,[(.52,2.34,6,0,0,0),(.35,2.55,-7,4,.04,0),(.21,2.74,6,-5,0,.03)],38.); bigmirror('y',23.5*q+.018,1,2.0*q,5.2*q,.16,2.62); ledv('y',36*q-.036,-1,6.3*q,0,H-.05); ledv('y',36*q-.036,-1,9.6*q,0,H-.05); frameart('y',36*q-.036,-1,7.95*q,1.05,.72,1.05,'dune','gun'); mpot(35.25*q,4.7*q,0,.42,.16,'planter',.70)
+Ms=L(MX+.74,2.22,180); pillow(Ms,.34,-.20,.41,.40,.36,.14,'v_forest',-18,4); pillow(Ms,1.12,-.20,.41,.40,.36,.14,'v_sandy',-18,-4)
 # ================= landing, stairs and lift =================
 GRP[0]='land'
-box(26.91*q,26*q,-.02,36.66*q,29.69*q,.001,'crema','x'); box(26.66*q,26*q,H-.02,36.66*q,29.6*q,H+.05,'ceil')
-line('x',26*q,1,26.91*q,36.66*q,0,H,'tex:travert','cremaw'); line('y',26.91*q,1,26*q,29.69*q,0,H,'tex:travert','cremaw'); line('x',29.69*q,-1,29.91*q,36.66*q,0,H,'marble:cremaw',None)
+box(26.91*q,26*q,-.02,36.66*q,29.69*q,.001,'calf','x'); box(26.66*q,26*q,H-.02,36.66*q,29.6*q,H+.05,'ceil')
+panels('x',26*q,1,26.91*q,36.66*q,0,H,'walnut'); panels('y',26.91*q,1,26*q,29.69*q,0,H,n=1); MB('x',29.69*q,-1,29.91*q,36.66*q,'calb')
 for x in(27.9,29.8,31.7,33.6,35.5): downlight(x*q,27.85*q,H-.02,20.,day=.5)
-line('y',26.91*q,1,29.69*q,38.17*q,0,T2,'tex:travert',None); line('x',38.17*q,-1,26.91*q,36*q,0,T2,'tex:travert',None); line('y',29.91*q,-1,29.69*q,35.27*q,0,T2,'tex:travert',None); line('x',35.27*q,1,29.91*q,36*q,0,T2,'tex:travert',None); line('y',36*q,-1,35.27*q,38.17*q,0,T2,'tex:travert',None)
+line('y',26.91*q,1,29.69*q,38.17*q,0,T2,'paint:stairw',None); line('x',38.17*q,-1,26.91*q,36*q,0,T2,'paint:stairw',None); line('y',29.91*q,-1,29.69*q,35.27*q,0,T2,'paint:stairw',None); line('x',35.27*q,1,29.91*q,36*q,0,T2,'paint:stairw',None); line('y',36*q,-1,35.27*q,38.17*q,0,T2,'paint:stairw',None)
 RI=.203; X0,X1,Y0=26.91*q+.02,29.91*q-.02,29.69*q; TR=(35.27-29.69)*q/7
 def step(poly,i,dz=0.):
-    z=RI*(i+1)+dz; v=[(x,y,0 if i<7 and not dz else z-.40) for x,y in poly]+[(x,y,z-.03) for x,y in poly]; n=len(poly); add('crema',v,[tuple(range(n))[::-1]]+[(k,(k+1)%n,n+(k+1)%n,n+k) for k in range(n)],None); v=[(x,y,z-.03) for x,y in poly]+[(x,y,z) for x,y in poly]; add('cremaw',v,[tuple(range(n))[::-1],tuple(range(n,2*n))]+[(k,(k+1)%n,n+(k+1)%n,n+k) for k in range(n)],None)
+    z=RI*(i+1)+dz; v=[(x,y,0 if i<7 and not dz else z-.40) for x,y in poly]+[(x,y,z-.03) for x,y in poly]; n=len(poly); add('calf',v,[tuple(range(n))[::-1]]+[(k,(k+1)%n,n+(k+1)%n,n+k) for k in range(n)],None); v=[(x,y,z-.03) for x,y in poly]+[(x,y,z) for x,y in poly]; add('calb',v,[tuple(range(n))[::-1],tuple(range(n,2*n))]+[(k,(k+1)%n,n+(k+1)%n,n+k) for k in range(n)],None)
 for i in range(7): y=Y0+TR*i; step([(X0,y-.02),(X1,y-.02),(X1,y+TR),(X0,y+TR)],i); box(X0+.05,y-.004,RI*i+.135,X1-.05,y-.001,RI*i+.147,'led')
 XC,YC_=29.91*q,35.27*q; YT_=38.17*q-.02
 step([(X0,YC_-.02),(X1,YC_-.02),(X1,YC_),(X0,YT_)],7); step([(X0,YT_),(X1,YC_),(X1,YT_)],8); TX_=(36-29.91)*q/7
 for i in range(7): x=XC+TX_*i; step([(x-.02,YC_+.02),(x+TX_,YC_+.02),(x+TX_,YT_),(x-.02,YT_)],9+i); box(x-.004,YC_+.07,RI*(9+i)+.135,x-.001,YT_-.05,RI*(9+i)+.147,'led')
 tube([(X0+.05,Y0+.05,RI+.88),(X0+.05,YC_,RI*8+.90)],.018,'goldp',12); tube([(XC,YT_-.05,RI*9+.92),(36*q-.1,YT_-.05,RI*16+.90)],.018,'goldp',12)
 for k in range(4): t=k/3; z=RI*7*t+RI+.88; tube([(X0-.01,Y0+.05+(YC_-Y0-.05)*t,z-.05),(X0+.05,Y0+.05+(YC_-Y0-.05)*t,z-.01)],.008,'goldp',8)
-lattice('x',38.17*q-.02,27.4*q,29.6*q,2.6,5.6,.45,'jali',2,.012,-1,'walnut',.05,'niche')
+globes(28.4*q,32.4*q,T2-.02,[(0,0,3.5,.12),(.25,.35,4.2,.10),(-.22,.6,4.8,.11),(.18,-.4,5.2,.09),(-.2,-.25,4.4,.08)],16.)
 for i in range(3): downlight((28.4+3.*i)*q,(36.7 if i else 32.5)*q,T2-.02,34.,day=.6)
 light('POINT',(28.4*q,33*q,4.2),60.,.3,day=.6); light('POINT',(32.5*q,36.7*q,5.2),50.,.3,day=.6)
 box(26.4*q,29.5*q,T2-.02,40.9*q,11.83,T2+.2,'ceil'); wb('x',29.69*q-.012,29.69*q-.001,35.98*q,36.66*q+.03,H-.001,H,'ceil')
 for i in range(7): x=XC+TX_*i; step([(x-.02,YC_+.02),(x+TX_,YC_+.02),(x+TX_,YT_),(x-.02,YT_)],9+i,-3.451); box(x-.004,YC_+.07,RI*(9+i)+.135-3.451,x-.001,YT_-.05,RI*(9+i)+.147-3.451,'led')
 step([(X0,YC_-.02),(X1,YC_-.02),(X1,YC_),(X0,YT_)],7,-3.451); step([(X0,YT_),(X1,YC_),(X1,YT_)],8,-3.451)
 W('x',38.17+EX,26.41,36.66,EX,0,-3.6); W('x',35.02,29.91,36,.25,0,-3.6); W('y',26.66,29.69,38.83,.25,0,-3.6)
-line('x',38.17*q,-1,26.91*q,36*q,-3.5,0,'tex:travert',None); line('x',35.27*q,1,29.91*q,36*q,-3.5,0,'tex:travert',None); line('y',26.91*q,1,33*q,38.17*q,-3.5,0,'tex:travert',None)
+line('x',38.17*q,-1,26.91*q,36*q,-3.5,0,'paint:stairw',None); line('x',35.27*q,1,29.91*q,36*q,-3.5,0,'paint:stairw',None); line('y',26.91*q,1,33*q,38.17*q,-3.5,0,'paint:stairw',None)
 tube([(XC,YC_+.07,RI*9+.92-3.451),(36*q-.05,YC_+.07,RI*16+.92-3.451)],.018,'goldp',12); light('POINT',(31*q,36.7*q,-.1),24.,.2,day=.8); light('POINT',(34.6*q,36.7*q,.9),14.,.15,day=.8)
-box(36.66*q,26*q,-.02,40.2*q,38.17*q,.001,'crema','y'); box(36*q,35.27*q,-.02,36.66*q,38.17*q,.001,'crema','y'); box(36.66*q,26*q,H-.02,40.3*q,38.2*q,H+.14,'ceil'); box(36*q,35.2*q,3.43,40.2*q,38.17*q,3.45,'crema')
-line('y',36.66*q,1,29.69*q,38.17*q,0,H,'marble:cremaw','cremaw'); line('y',36.66*q,1,29.69*q,38.17*q,3.45,T2,'tex:travert',None); line('x',38.17*q,-1,36.66*q,40.2*q,0,T2,'tex:travert',None); line('x',26*q,1,36.66*q,40.2*q,0,H,'tex:travert','cremaw'); line('y',40.2*q,-1,26*q,38.17*q,0,T2,'tex:travert',None);
+box(36.66*q,26*q,-.02,40.2*q,38.17*q,.001,'calf','y'); box(36*q,35.27*q,-.02,36.66*q,38.17*q,.001,'calf','y'); box(36.66*q,26*q,H-.02,40.3*q,38.2*q,H+.14,'ceil'); box(36*q,35.2*q,3.43,40.2*q,38.17*q,3.45,'calf')
+line('y',36.66*q,1,29.69*q,38.17*q,0,H,'marble:calb','bronzeb'); line('y',36.66*q,1,29.69*q,38.17*q,3.45,T2,'paint:stairw',None); line('x',38.17*q,-1,36.66*q,40.2*q,0,T2,'paint:stairw',None); line('x',26*q,1,36.66*q,40.2*q,0,H,'paint:stairw','bronzeb'); line('y',40.2*q,-1,26*q,38.17*q,0,T2,'paint:stairw',None);
 for r_ in((35.30,35.36),(38.12,38.17)): wb('y',36.66*q+.022,36.66*q+.034,r_[0]*q,r_[1]*q,0,3.22,'goldp')
 for y in(28,31,34,37): downlight(38.4*q,y*q,H-.02,20.,day=.5)
-light('POINT',(38.2*q,36.7*q,5.2),40.,.3,day=.7); sconce('y',36.66*q+.022,1,33.2*q,1.95); potpalm(39.45*q,26.85*q,0,.46,.19,'gold',.80,'fern')
+light('POINT',(38.2*q,36.7*q,5.2),40.,.3,day=.7); msconce('y',36.66*q+.022,1,33.2*q,1.75); mpot(39.45*q,26.85*q,0,.46,.19,'planter',.80)
 # lift: brass frame, glass doors to the landing, walnut cab with mirror
 GRP[0]='lift'
 lx0,lx1,ly0,ly1=30.41*q,35.5*q,30.19*q,34.77*q; a,b=31.25*q,34.65*q
@@ -242,8 +234,8 @@ for (u,v) in((a+.01,(a+b)/2-.002),((a+b)/2+.002,b-.01)):
 box(lx0,ly0,-.02,lx1,ly1,.004,'nero'); box(lx0,ly0,2.45,lx1,ly1,2.6,'ceil'); wb('x',ly1,ly1-.02,lx0,lx1,0,2.45,'emperador'); wb('x',ly1-.02,ly1-.03,lx0+.25,lx1-.25,.95,2.2,'mirror'); wb('y',lx1,lx1-.02,ly0,ly1,0,2.45,'walnut','z'); wb('y',lx0,lx0+.02,ly0,ly1,0,2.45,'walnut','z')
 quad([(lx0+.05,ly0+.15,.1),(lx0+.05,ly1-.15,.1),(lx0+.05,ly1-.15,2.2),(lx0+.05,ly0+.15,2.2)],'glassf'); tube([(lx0+.2,ly1-.08,.95),(lx1-.2,ly1-.08,.95)],.014,'goldp',10); wb('x',(ly0+ly1)/2-.25,(ly0+ly1)/2+.25,lx0+.3,lx1-.3,2.44,2.449,'led'); light('AREA',((lx0+lx1)/2,(ly0+ly1)/2,2.42),30.,.9,.5,day=.8)
 wb('x',29.69*q-.03,29.69*q-.045,b+.16,b+.24,1.05,1.28,'goldp'); cyl((0,0,0),.012,.004,'led',16,M=Matrix.Translation((b+.20,29.69*q-.045,1.16))@Matrix.Rotation(math.pi/2,4,'X'))
-frameart('x',26*q+.02,1,29.6*q,1.15,1.05,1.05,'dune')
-sconce('x',26*q+.018,1,31.35*q,1.95); 
+frameart('x',26*q+.018,1,29.6*q,1.05,1.15,1.1,'dune','gun')
+msconce('x',26*q+.018,1,31.35*q,1.75); 
 exec(open('outside.py').read())
 for k_ in ('Cube','Light','Camera'):
     if k_ in D.objects: D.objects.remove(D.objects[k_])
