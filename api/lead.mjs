@@ -17,7 +17,7 @@ export async function POST(request) {
     if (file.size > MAX || !TYPES.includes(file.type) || !isReal(buf)) return Response.json({ error: "file not accepted" }, { status: 415 });
     attachments.push({ filename: file.name.replace(/[^\w. -]/g, "_").slice(-80), content: buf.toString("base64") });
   }
-  const rows = [["Name", "name"], ["Phone", "phone"], ["Project", "type"], ["Location", "location"], ["Area (sq ft)", "area"], ["Floor plan ready", "plan"], ["Prefers", "via"], ["Came from", "source"]];
+  const rows = [["Name", "name"], ["Phone", "phone"], ["Project", "type"], ["Service", "service"], ["Location", "location"], ["Area (sq ft)", "area"], ["Floor plan ready", "plan"], ["Prefers", "via"], ["Came from", "source"]];
   const html = `<table cellpadding="8">${rows.map(([l, k]) => `<tr><td><b>${l}</b></td><td>${esc(f(k))}</td></tr>`).join("")}</table>`;
   const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: LEAD_FROM, to: LEAD_TO.split(","), subject: `New enquiry: ${f("type").slice(0, 60)}, ${f("location").slice(0, 60)}`.replace(/[\r\n]/g, " "), html, attachments }) });
