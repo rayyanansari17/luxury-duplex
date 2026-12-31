@@ -10,11 +10,11 @@ tv('y',.02,1,3.0,1.0,2.1); tvsign('y',.02,1,3.0,1.0,2.1); wb('y',.02,.40,1.5,4.5
 panels('x',0,1,0,XM,0,H,'walnut'); panels('x',6,-1,0,.33,0,H,n=1); panels('x',6,-1,6.87,XM,0,H,n=1); frameart('x',.02,1,3.6,1.05,2.2,1.15,'dune','gun'); msconce('x',.02,1,1.9,1.8); msconce('x',.02,1,5.3,1.8)
 rug(3.75,3.0,5.2,3.3,'rugs')
 for s in(-1.15,1.15): lathe((3.75+s,3.0,0),[(0,0),(.36,0),(.36,.012),(.20,.05),(.15,.36),(.20,.66),(.32,.70),(0,.70)],'bronzeb',72)
-P=rrect(4.1,1.34,.42,14); n=len(P)
+P=[(x,y-.67) for x,y in rrect(4.1,1.34,.42,28)]; n=len(P)
 for z0,z1,m in((.70,.745,'walnut'),(.745,.752,'calb')):
     k=1. if m=='walnut' else .90; Q=[(3.75+x*k,3.0+y*(k-.12 if k<1 else 1)) for x,y in P]; add(m,[(x,y,z0) for x,y in Q]+[(x,y,z1) for x,y in Q],[tuple(range(n,2*n)),tuple(range(n-1,-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)])
 for i in range(4):
-    x=2.25+i*1.0; chair(x,3.98,0,'v_cream'); chair(x,2.02,180,'v_cream')
+    x=2.25+i*1.0; chair(x,3.92,0,'v_cream'); chair(x,2.08,180,'v_cream')
 chair(6.15,3.0,-90,'v_cognac')
 def laptop(x,y,rot): M=Tm(x,y,.752,rot); box(-.155,-.105,0,.155,.105,.012,'gun',M=M); M2=M@Tm(0,.105,.012,0,1,-15); box(-.155,0,0,.155,.006,.205,'gun',M=M2); box(-.148,-.0012,.008,.148,0,.198,'tv_logo' if 0 else 'screen',M=M2)
 laptop(2.25,3.42,180); laptop(4.25,2.58,0)
