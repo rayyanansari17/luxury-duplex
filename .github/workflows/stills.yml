@@ -1,0 +1,56 @@
+name: Stills
+on:
+  workflow_dispatch:
+  push:
+    paths: ['villa-render/stills.json']
+permissions:
+  contents: write
+concurrency: stills
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.a.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        run: echo "m=$(cat villa-render/stills.json | tr -d '\n')" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJson(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: stills-scene, path: scene }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: |
+          pip install -q bpy==5.3.1 opencv-python-headless numpy
+          sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libgl1 libegl1 > /dev/null
+          sudo mkdir -p /home/claude/villa && sudo chown -R "$USER" /home/claude
+          for n in house office; do cat scene/$n.zst.* | zstd -d -q -o /home/claude/villa/$n.blend; done; rm -rf scene
+          cp villa-render/*.py villa-render/*.json /home/claude/villa/
+      - run: |
+          cd /home/claude/villa
+          export OUT=$GITHUB_WORKSPACE/out
+          ${{ matrix.job.cmd }} 2>&1 | grep --line-buffered -E "^RT|Error"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'r-${{ matrix.job.id }}', path: out, retention-days: 14 }
+  collect:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: raw, pattern: 'r-*', merge-multiple: true }
+      - run: |
+          cd raw && git init -q -b stills-out && git config user.name render && git config user.email render@users.noreply.github.com
+          git add . && git commit -q -m "Rendered viewpoints"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" stills-out
